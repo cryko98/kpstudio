@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KP Studio – Brand guide</title>
+<meta name="description" content="A KP Studio arculati kézikönyve: logó, színek, tipográfia, hangnem.">
+<link rel="icon" href="assets/icon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kp-paper);color:var(--kp-ink);font-family:var(--kp-font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--kp-font-display);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--kp-font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--kp-ink);color:var(--kp-paper);border-bottom:1px solid var(--kp-graphite)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.nav img{height:20px}
+.nav nav{display:flex;gap:20px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{text-decoration:none;white-space:nowrap;opacity:.7}
+.nav a:hover{opacity:1;color:var(--kp-signal)}
+
+/* hero */
+.hero{background:var(--kp-ink);color:var(--kp-paper);padding:96px 0 0;overflow:hidden}
+.hero .lockup{width:min(640px,100%)}
+.hero h1{font-size:clamp(44px,8vw,104px);margin:72px 0 24px}
+.hero h1 em{font-style:normal;color:var(--kp-signal)}
+.hero p{font-size:20px;color:#C9C5BC;max-width:54ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:56px;padding:20px 0;border-top:1px solid var(--kp-graphite);color:#9B978E}
+
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--kp-mist)}
+.head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:48px;align-items:baseline}
+.head .mono{color:var(--kp-signal-deep)}
+.head h2{font-size:clamp(34px,5vw,56px)}
+.head p{grid-column:2;margin-top:16px;color:#3B3C40;font-size:19px}
+h3{font-size:22px;margin:56px 0 20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.cap{margin-top:10px;color:var(--kp-stone)}
+
+/* concept */
+.concept{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.concept figure{margin:0;background:var(--kp-white);border:1px solid var(--kp-mist);border-radius:var(--kp-radius);padding:32px}
+.concept svg{height:110px;display:block;margin-bottom:28px}
+.concept b{font-family:var(--kp-font-display);font-size:22px;display:block;margin-bottom:6px}
+.concept figcaption{color:#3B3C40;font-size:15.5px}
+
+/* logo tiles */
+.tile{border-radius:var(--kp-radius);min-height:240px;display:grid;place-items:center;padding:48px;border:1px solid var(--kp-mist)}
+.tile img{width:min(360px,100%)}
+.tile.small img{width:auto;height:96px}
+.t-paper{background:var(--kp-paper)}.t-white{background:var(--kp-white)}
+.t-ink{background:var(--kp-ink);border-color:var(--kp-ink)}
+.t-signal{background:var(--kp-signal);border-color:var(--kp-signal)}
+
+.clear{background:var(--kp-white);border:1px solid var(--kp-mist);border-radius:var(--kp-radius);padding:40px;display:grid;place-items:center}
+.clear .zone{padding:calc(var(--u)*1);outline:1px dashed var(--kp-signal);position:relative;--u:38px}
+.clear .zone img{height:76px}
+.clear .zone::after{content:"x = a K szárának 2× szélessége";position:absolute;left:0;bottom:-28px;font-family:var(--kp-font-mono);font-size:11px;color:var(--kp-signal-deep);white-space:nowrap}
+.sizes{background:var(--kp-white);border:1px solid var(--kp-mist);border-radius:var(--kp-radius);padding:40px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.sizes div{display:flex;align-items:center;gap:20px}
+.sizes span{color:var(--kp-stone);margin-left:auto;text-align:right}
+
+.dont .tile{min-height:170px;padding:28px;background:var(--kp-white);position:relative;overflow:hidden}
+.dont .tile img{width:200px}
+.dont .tile::after{content:"✕";position:absolute;top:10px;right:14px;color:var(--kp-signal-deep);font-weight:600}
+.d1 img{transform:scaleX(1.5)}
+.d2 img{filter:hue-rotate(200deg) saturate(2)}
+.d3 img{transform:rotate(-12deg)}
+.d4{background:#8a8780!important}
+.d5 img{filter:drop-shadow(5px 6px 0 rgba(0,0,0,.35))}
+.d6{background:linear-gradient(135deg,#ff4a1c,#7b2bff)!important}
+
+/* colour */
+.sw{border-radius:var(--kp-radius);border:1px solid var(--kp-mist);overflow:hidden;background:var(--kp-white);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:grid;grid-template-rows:auto 1fr;align-items:start;width:100%}
+.sw:focus-visible{outline:3px solid var(--kp-signal);outline-offset:2px}
+.sw i{display:block;height:150px}
+.sw.big i{height:230px}
+.sw div{padding:14px 16px 16px}
+.sw b{font-family:var(--kp-font-display);font-size:19px;display:block}
+.sw small{font-family:var(--kp-font-mono);font-size:12px;color:var(--kp-stone);display:block;line-height:1.7}
+.sw em{font-style:normal;font-size:14px;color:#3B3C40;display:block;margin-top:8px;line-height:1.4}
+.ratio{display:flex;height:64px;border-radius:var(--kp-radius);overflow:hidden;border:1px solid var(--kp-mist)}
+.ratio span{display:flex;align-items:flex-end;padding:8px 12px}
+.pairs .tile{min-height:0;padding:24px;place-items:start;gap:6px}
+.pairs b{font-family:var(--kp-font-display);font-size:26px}
+
+/* type */
+.spec{background:var(--kp-white);border:1px solid var(--kp-mist);border-radius:var(--kp-radius);padding:36px 40px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.spec + .spec{margin-top:16px}
+.spec .mono{color:var(--kp-stone);line-height:1.8}
+.spec .mono b{color:var(--kp-ink);display:block;font-weight:500}
+.s-display{font-family:var(--kp-font-display);font-weight:700;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.025em}
+.s-body{font-size:18px;max-width:58ch}
+.s-mono{font-family:var(--kp-font-mono);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--kp-mist);vertical-align:baseline}
+th{font-family:var(--kp-font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--kp-stone);font-weight:400}
+
+/* services */
+.svc{background:var(--kp-white);border:1px solid var(--kp-mist);border-radius:var(--kp-radius);padding:24px;display:flex;flex-direction:column;gap:10px}
+.svc img{width:36px;height:36px;margin-bottom:20px}
+.svc b{font-family:var(--kp-font-display);font-size:21px;line-height:1.15}
+.svc .mono{color:var(--kp-signal-deep)}
+.svc p{font-size:15px;color:#3B3C40;margin:0}
+
+/* voice */
+.voice{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.voice div{border-top:3px solid var(--kp-ink);padding-top:16px}
+.voice b{font-family:var(--kp-font-display);font-size:22px;display:block;margin-bottom:8px}
+.voice p{font-size:15.5px;color:#3B3C40}
+.say{border-radius:var(--kp-radius);padding:24px 28px;background:var(--kp-white);border:1px solid var(--kp-mist)}
+.say .mono{display:block;margin-bottom:10px}
+.say.yes .mono{color:#1D6B3A}.say.no .mono{color:var(--kp-signal-deep)}
+.say p{margin:0;font-size:17px}
+.tag{background:var(--kp-ink);color:var(--kp-paper);border-radius:var(--kp-radius);padding:32px}
+.tag .mono{color:#9B978E}
+.tag b{font-family:var(--kp-font-display);font-size:clamp(28px,3.4vw,40px);display:block;margin:10px 0 12px;line-height:1.05}
+.tag b i{font-style:normal;color:var(--kp-signal)}
+.tag p{font-size:15px;color:#C9C5BC;margin:0}
+
+/* applications */
+.stage{background:var(--kp-mist);border-radius:var(--kp-radius);padding:48px;display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:center}
+.card{width:360px;aspect-ratio:90/50;border-radius:3px;padding:26px 28px;display:flex;flex-direction:column;box-shadow:0 18px 40px -18px rgba(16,17,20,.45)}
+.card.front{background:var(--kp-ink);justify-content:center;align-items:center}
+.card.front img{width:200px}
+.card.back{background:var(--kp-paper);font-size:12.5px;line-height:1.55}
+.card.back img{height:22px;align-self:flex-start}
+.card.back b{font-family:var(--kp-font-display);font-size:18px;margin-top:auto;line-height:1.2}
+.card.back .mono{font-size:9.5px;color:var(--kp-signal-deep);margin-bottom:10px}
+.ui{background:var(--kp-white);border:1px solid var(--kp-mist);border-radius:var(--kp-radius);padding:32px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.ui.dark{background:var(--kp-ink);border-color:var(--kp-ink);color:var(--kp-paper)}
+.btn{font:600 16px/1 var(--kp-font-body);padding:16px 22px;border-radius:var(--kp-radius);border:1.5px solid var(--kp-ink);background:var(--kp-ink);color:var(--kp-paper);text-decoration:none;display:inline-flex;gap:10px;align-items:center}
+.btn.primary{background:var(--kp-signal);border-color:var(--kp-signal);color:var(--kp-ink)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn::after{content:"▶";font-size:10px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.chip{font-family:var(--kp-font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;padding:6px 10px;border-radius:var(--kp-radius)}
+.social{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+.social img{border-radius:var(--kp-radius);width:100%;height:100%;object-fit:cover}
+.social .av{border-radius:50%;aspect-ratio:1;height:auto}
+.sig{background:var(--kp-white);border:1px solid var(--kp-mist);border-radius:var(--kp-radius);padding:28px;display:flex;gap:20px;align-items:center;font-size:14px;line-height:1.55}
+.sig img{height:56px;width:56px}
+.sig b{font-size:15px}
+
+/* files */
+.files{columns:2;column-gap:32px;padding:0;margin:0;list-style:none}
+.files li{break-inside:avoid;border-bottom:1px solid var(--kp-mist);padding:10px 0;display:flex;gap:16px;justify-content:space-between;font-size:15px}
+.files a{font-family:var(--kp-font-mono);font-size:13px;text-decoration:none}
+.files a:hover{color:var(--kp-signal-deep)}
+.files span{color:var(--kp-stone);text-align:right}
+
+footer{background:var(--kp-ink);color:#9B978E;padding:56px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer img{height:28px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--kp-ink);color:var(--kp-paper);padding:12px 18px;border-radius:var(--kp-radius);opacity:0;transition:.2s;pointer-events:none;font-family:var(--kp-font-mono);font-size:13px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  section{padding:64px 0}
+  .head{grid-template-columns:1fr;gap:8px}.head p{grid-column:1}
+  .g3,.g4,.g5,.concept,.voice{grid-template-columns:repeat(2,1fr)}
+  .spec{grid-template-columns:1fr;padding:28px}
+  .social{grid-template-columns:1fr}.social .av{width:140px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .g2,.g3,.concept,.voice{grid-template-columns:1fr}
+  .g4,.g5{grid-template-columns:repeat(2,1fr)}
+  .tile{padding:32px;min-height:180px}
+  .stage{padding:24px 12px}.card{width:100%}
+  .files{columns:1}
+  .clear .zone{--u:20px}.clear .zone img{height:44px}.clear{padding:24px 16px 48px}
+  .hero{padding-top:56px}.hero h1{margin-top:48px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top"><img src="assets/logo/kp-studio-horizontal-light.svg" alt="KP Studio"></a>
+    <nav class="mono">
+      <a href="#koncepcio">Koncepció</a><a href="#logo">Logó</a><a href="#szinek">Színek</a><a href="#tipografia">Tipográfia</a><a href="#szolgaltatasok">Szolgáltatások</a><a href="#hangnem">Hangnem</a><a href="#alkalmazas">Alkalmazás</a><a href="#fajlok">Fájlok</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <img class="lockup" src="assets/logo/kp-studio-horizontal-light.svg" alt="KP Studio logó">
+    <h1>Kód <em>+</em> kreatív.</h1>
+    <p>A KP Studio egy digitális stúdió: weboldalak, webshopok, reklámvideók, reklámképek és cégre szabott belső szoftverek – egy kézből. Ez a kézikönyv rögzíti, hogyan néz ki és hogyan szólal meg a márka.</p>
+    <div class="meta mono"><span>Brand guide v1.0</span><span>2026. december</span><span>Cod + creativ · Code + creative</span></div>
+  </div>
+</div>
+
+<main>
+
+<section id="koncepcio">
+  <div class="wrap">
+    <div class="head"><span class="mono">01 — Koncepció</span><h2>Két jel, egy stúdió</h2>
+      <p>A stúdió két dolgot csinál: épít (weboldal, webshop, szoftver) és megmutat (videó, kép). A logó ezt a kettőt rejti a két betűbe – ezért működik a „Kód + kreatív” szlogen magyarul, románul és angolul is.</p></div>
+    <div class="concept">
+      <figure>
+        <svg viewBox="0 0 92 100"><rect width="18" height="100" fill="#E4E0D6"/><polygon fill="#101114" points="68,0 92,0 50,50 92,100 68,100 26,50"/></svg>
+        <b>K = kód</b>
+        <figcaption>A K szára mellett álló forma egy kódzárójel: <span style="font-family:var(--kp-font-mono)">&lt;</span>. Ez a fejlesztés: weboldal, webshop, egyedi alkalmazás.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="112 0 75 100"><path fill="#E4E0D6" d="M112,0H156A31,31 0 0 1 156,62H130V100H112Z"/><polygon fill="#FF4A1C" points="138,14 168,31 138,48"/></svg>
+        <b>P = play</b>
+        <figcaption>A P öblében egy lejátszás gomb ül. Ez a kreatív oldal: reklámvideó, reklámkép, mozgó tartalom.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 187 100"><g fill="#101114"><rect width="18" height="100"/><polygon points="68,0 92,0 50,50 92,100 68,100 26,50"/><path d="M112,0H156A31,31 0 0 1 156,62H130V100H112Z"/></g><polygon fill="#FF4A1C" points="138,14 168,31 138,48"/></svg>
+        <b>KP = a kettő együtt</b>
+        <figcaption>Vastag, szögletes, magabiztos betűk; egyetlen narancs pont, ami mindig a „play”. A STUDIO felirat vékony vonalas – a kontraszt adja a karaktert.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <div class="head"><span class="mono">02 — Logó</span><h2>Logóváltozatok</h2>
+      <p>Az elsődleges logó a fekvő változat. Ha kevés a hely, az álló változatot vagy csak a KP jelet használd. A narancs háromszög színe soha nem változik – ha nem lehet narancs, akkor kivágásként jelenik meg (egyszínű változat).</p></div>
+
+    <div class="grid g2">
+      <div><div class="tile t-paper"><img src="assets/logo/kp-studio-horizontal.svg" alt="Fekvő logó világos háttéren"></div><div class="cap mono">Elsődleges · világos háttérre</div></div>
+      <div><div class="tile t-ink"><img src="assets/logo/kp-studio-horizontal-light.svg" alt="Fekvő logó sötét háttéren"></div><div class="cap mono">Elsődleges · sötét háttérre</div></div>
+    </div>
+    <div class="grid g4" style="margin-top:16px">
+      <div><div class="tile small t-white"><img src="assets/logo/kp-studio-stacked.svg" alt="Álló logó"></div><div class="cap mono">Álló</div></div>
+      <div><div class="tile small t-white"><img src="assets/logo/kp-mark.svg" alt="KP jel"></div><div class="cap mono">Jel</div></div>
+      <div><div class="tile small t-signal"><img src="assets/logo/kp-mark-mono-ink.svg" alt="Egyszínű jel narancs háttéren"></div><div class="cap mono">Egyszínű · narancson</div></div>
+      <div><div class="tile small t-paper"><img src="assets/icon/app-icon.svg" alt="App ikon"></div><div class="cap mono">App ikon / profilkép</div></div>
+    </div>
+
+    <h3>Védőzóna és legkisebb méret</h3>
+    <div class="grid g2">
+      <div class="clear"><div class="zone"><img src="assets/logo/kp-studio-horizontal.svg" alt=""></div></div>
+      <div class="sizes">
+        <div><img src="assets/logo/kp-studio-horizontal.svg" alt="" style="height:16px"><span class="mono">Fekvő logó · min. 16 px / 5 mm magas</span></div>
+        <div><img src="assets/logo/kp-mark.svg" alt="" style="height:12px"><span class="mono">Jel · min. 12 px / 4 mm magas</span></div>
+        <div><img src="assets/icon/favicon.svg" alt="" style="height:16px"><span class="mono">Favicon · 16 px-től</span></div>
+      </div>
+    </div>
+    <p class="cap" style="max-width:70ch">A logó körül minden irányban hagyj legalább <b>x</b> szabad helyet, ahol x a K függőleges szárának kétszeres szélessége. Ebbe a zónába nem lóghat szöveg, kép széle vagy más logó.</p>
+
+    <h3>Így ne</h3>
+    <div class="grid g3 dont">
+      <div><div class="tile d1"><img src="assets/logo/kp-studio-horizontal.svg" alt=""></div><div class="cap mono">Ne nyújtsd, ne torzítsd</div></div>
+      <div><div class="tile d2"><img src="assets/logo/kp-studio-horizontal.svg" alt=""></div><div class="cap mono">Ne színezd át</div></div>
+      <div><div class="tile d3"><img src="assets/logo/kp-studio-horizontal.svg" alt=""></div><div class="cap mono">Ne forgasd el</div></div>
+      <div><div class="tile d4"><img src="assets/logo/kp-studio-horizontal.svg" alt=""></div><div class="cap mono">Ne tedd gyenge kontrasztú háttérre</div></div>
+      <div><div class="tile d5"><img src="assets/logo/kp-studio-horizontal.svg" alt=""></div><div class="cap mono">Ne adj hozzá árnyékot, effektet</div></div>
+      <div><div class="tile d6"><img src="assets/logo/kp-studio-horizontal-mono-white.svg" alt=""></div><div class="cap mono">Ne tedd színátmenetre</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="szinek">
+  <div class="wrap">
+    <div class="head"><span class="mono">03 — Színek</span><h2>Tinta, papír, jel</h2>
+      <p>Három szín viszi a márkát: egy mély, majdnem fekete tinta, egy meleg törtfehér papír, és egyetlen élénk narancsvörös jel. Kattints egy színre a HEX kód másolásához.</p></div>
+
+    <div class="grid g3">
+      <button class="sw big" data-hex="#101114"><i style="background:#101114"></i><div><b>Ink</b><small>#101114 · RGB 16 17 20<br>CMYK 70 65 60 85</small><em>Szöveg, sötét hátterek, a logó betűi.</em></div></button>
+      <button class="sw big" data-hex="#F4F1EA"><i style="background:#F4F1EA"></i><div><b>Paper</b><small>#F4F1EA · RGB 244 241 234<br>CMYK 3 3 8 0</small><em>Alap világos háttér. Tiszta fehér helyett ezt használd.</em></div></button>
+      <button class="sw big" data-hex="#FF4A1C"><i style="background:#FF4A1C"></i><div><b>Signal</b><small>#FF4A1C · RGB 255 74 28<br>CMYK 0 85 95 0</small><em>Kiemelés: a play jel, elsődleges gomb, egy-egy kulcsszó.</em></div></button>
+    </div>
+    <div class="grid g5" style="margin-top:16px">
+      <button class="sw" data-hex="#2A2C31"><i style="background:#2A2C31"></i><div><b>Graphite</b><small>#2A2C31</small><em>Kártyák sötét háttéren.</em></div></button>
+      <button class="sw" data-hex="#6F6C66"><i style="background:#6F6C66"></i><div><b>Stone</b><small>#6F6C66</small><em>Másodlagos szöveg.</em></div></button>
+      <button class="sw" data-hex="#E4E0D6"><i style="background:#E4E0D6"></i><div><b>Mist</b><small>#E4E0D6</small><em>Vonalak, elválasztók.</em></div></button>
+      <button class="sw" data-hex="#FFFFFF"><i style="background:#FFFFFF"></i><div><b>White</b><small>#FFFFFF</small><em>Kártyák világos háttéren.</em></div></button>
+      <button class="sw" data-hex="#C2330B"><i style="background:#C2330B"></i><div><b>Signal Deep</b><small>#C2330B</small><em>Narancs szöveg világos háttéren.</em></div></button>
+    </div>
+
+    <h3>Arányok</h3>
+    <div class="ratio mono">
+      <span style="flex:60;background:var(--kp-paper)">Paper / Ink — 60%</span>
+      <span style="flex:30;background:var(--kp-ink);color:var(--kp-paper)">Ink / Paper — 30%</span>
+      <span style="flex:10;background:var(--kp-signal)">10%</span>
+    </div>
+    <p class="cap" style="max-width:70ch">A narancs attól erős, hogy kevés van belőle. Egy felületen egy – legfeljebb két – narancs elem legyen. Nagy narancs felület csak kivételes alkalomra való (pl. kampányposzt).</p>
+
+    <h3>Olvasható párosítások</h3>
+    <div class="grid g4 pairs">
+      <div class="tile t-paper"><b>Aa</b><span class="mono">Ink / Paper · 16,7:1</span></div>
+      <div class="tile t-ink" style="color:var(--kp-paper)"><b>Aa</b><span class="mono">Paper / Ink · 16,7:1</span></div>
+      <div class="tile t-ink" style="color:var(--kp-signal)"><b>Aa</b><span class="mono">Signal / Ink · 5,6:1</span></div>
+      <div class="tile t-signal"><b>Aa</b><span class="mono">Ink / Signal · 5,6:1</span></div>
+    </div>
+    <p class="cap" style="max-width:70ch">Narancs gombon mindig <b>Ink</b> (sötét) felirat legyen, ne fehér. Világos háttéren a narancs szöveghez a <b>Signal Deep</b> árnyalatot használd – a sima Signal ott csak nagy címsorban és grafikában olvasható jól.</p>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wrap">
+    <div class="head"><span class="mono">04 — Tipográfia</span><h2>Három betűtípus, három szerep</h2>
+      <p>Mindhárom ingyenes Google Font, kereskedelmi célra is szabadon használható, és tartalmazza a magyar (ő, ű) és a román (ă, â, î, ș, ț) ékezeteket.</p></div>
+
+    <div class="spec"><div class="mono"><b>Bricolage Grotesque</b>Címsor · 700<br>sorköz 1,05 · betűköz −2%</div><div class="s-display">Weboldal, ami ügyfelet hoz. Șțăî őű</div></div>
+    <div class="spec"><div class="mono"><b>Inter</b>Folyószöveg · 400 / 600<br>sorköz 1,6</div><div class="s-body">Megtervezzük, megépítjük és élesítjük a weboldaladat – te pedig egy helyen kapsz mindent: a kódot, a képeket és a videót is. <b>Fix ár, fix határidő.</b> Construim site-ul tău de la schiță până la lansare.</div></div>
+    <div class="spec"><div class="mono"><b>JetBrains Mono</b>Címke, adat · 400<br>nagybetű · betűköz +6–8%</div><div class="s-mono">01 — Webfejlesztés · Livrare în 14 zile · v1.0</div></div>
+
+    <h3>Méretskála</h3>
+    <table>
+      <tr><th>Szerep</th><th>Betűtípus</th><th>Méret (asztali / mobil)</th><th>Vastagság</th></tr>
+      <tr><td>Főcím (H1)</td><td>Bricolage Grotesque</td><td>72–104 px / 44 px</td><td>700</td></tr>
+      <tr><td>Szakaszcím (H2)</td><td>Bricolage Grotesque</td><td>48–56 px / 34 px</td><td>700</td></tr>
+      <tr><td>Alcím (H3)</td><td>Bricolage Grotesque</td><td>22–28 px</td><td>700</td></tr>
+      <tr><td>Folyószöveg</td><td>Inter</td><td>17–18 px / 16 px</td><td>400, kiemelés 600</td></tr>
+      <tr><td>Címke, kód, adat</td><td>JetBrains Mono</td><td>12–15 px</td><td>400</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="szolgaltatasok">
+  <div class="wrap">
+    <div class="head"><span class="mono">05 — Szolgáltatások</span><h2>Öt pillér</h2>
+      <p>Minden szolgáltatásnak saját ikonja és rögzített neve van magyarul és románul. Ajánlatban, weboldalon és posztokban mindig ezeket a neveket használd.</p></div>
+    <div class="grid g5">
+      <div class="svc"><img src="assets/icons/web.svg" alt=""><span class="mono">01 · Web</span><b>Weboldal­készítés</b><p><i>Creare site-uri web</i></p><p>Bemutatkozó oldalak, landing page-ek, céges weboldalak.</p></div>
+      <div class="svc"><img src="assets/icons/shop.svg" alt=""><span class="mono">02 · Shop</span><b>Webshop­készítés</b><p><i>Magazine online</i></p><p>Online boltok fizetéssel, szállítással, készletkezeléssel.</p></div>
+      <div class="svc"><img src="assets/icons/video.svg" alt=""><span class="mono">03 · Video</span><b>Reklám­videók</b><p><i>Videoclipuri publicitare</i></p><p>Rövid hirdetésvideók közösségi médiára és weboldalra.</p></div>
+      <div class="svc"><img src="assets/icons/image.svg" alt=""><span class="mono">04 · Visual</span><b>Reklám­képek</b><p><i>Imagini publicitare</i></p><p>Hirdetéskreatívok, termékképek, bannerek, posztok.</p></div>
+      <div class="svc"><img src="assets/icons/software.svg" alt=""><span class="mono">05 · Apps</span><b>Egyedi szoftver</b><p><i>Software la comandă</i></p><p>Leltárkezelő, nyilvántartó és más belső céges alkalmazások.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hangnem">
+  <div class="wrap">
+    <div class="head"><span class="mono">06 — Hangnem</span><h2>Így beszél a KP Studio</h2>
+      <p>Egy ember áll a márka mögött, nem egy ügynökség – ez előny, és a szövegnek is ezt kell éreztetnie: közvetlen, érthető, konkrét.</p></div>
+
+    <div class="voice">
+      <div><b>Érthető</b><p>Szakszavak helyett eredmény. Nem „reszponzív frontend”, hanem „telefonon is jól néz ki”.</p></div>
+      <div><b>Konkrét</b><p>Számok, határidők, árak. „14 nap alatt kész” többet ér, mint a „gyors átfutás”.</p></div>
+      <div><b>Közvetlen</b><p>Tegezés magyarul, barátságos de tisztelettudó hang románul. Egyes szám első személy is belefér.</p></div>
+      <div><b>Magabiztos</b><p>Nincs túlzás, nincs „a legjobb”, nincs felkiáltójel-halmozás. A munka beszél.</p></div>
+    </div>
+
+    <h3>Példák</h3>
+    <div class="grid g2">
+      <div class="say yes"><span class="mono">✓ Így</span><p>Leltárprogram, ami pont úgy működik, ahogy a raktárad. Két hét alatt bevezetjük.</p></div>
+      <div class="say no"><span class="mono">✕ Így ne</span><p>Innovatív, testreszabott, felhőalapú megoldásaink optimalizálják vállalata üzleti folyamatait!!!</p></div>
+      <div class="say yes"><span class="mono">✓ Așa da</span><p>Un magazin online gata de vânzare în 3 săptămâni. Preț fix, fără surprize.</p></div>
+      <div class="say no"><span class="mono">✕ Așa nu</span><p>Oferim soluții digitale complete și inovatoare de cea mai înaltă calitate pentru afacerea dumneavoastră.</p></div>
+    </div>
+
+    <h3>Szlogen</h3>
+    <div class="grid g3">
+      <div class="tag"><span class="mono">Magyar</span><b>Kód <i>+</i> kreatív.</b><p>Weboldal, webshop, reklám és szoftver – egy stúdióból.</p></div>
+      <div class="tag"><span class="mono">Română</span><b>Cod <i>+</i> creativ.</b><p>Site-uri, magazine online, reclame și software – dintr-un singur studio.</p></div>
+      <div class="tag"><span class="mono">English</span><b>Code <i>+</i> creative.</b><p>Websites, online stores, ads and software – from one studio.</p></div>
+    </div>
+    <p class="cap" style="max-width:70ch">A név írásmódja mindig <b>KP Studio</b> – két szó, nagy K és P, „Studio” ékezet nélkül (így magyarul, románul és angolul is ugyanaz). Nem „KP Stúdió”, nem „Kp studio”, nem „KPStudio”.</p>
+  </div>
+</section>
+
+<section id="alkalmazas">
+  <div class="wrap">
+    <div class="head"><span class="mono">07 — Alkalmazás</span><h2>A márka használatban</h2>
+      <p>Minták arra, hogyan áll össze a logó, a szín és a betű a mindennapi anyagokon. A névjegy és az aláírás adatai helykitöltők – cseréld a sajátodra.</p></div>
+
+    <h3 style="margin-top:0">Névjegykártya · 90 × 50 mm</h3>
+    <div class="stage">
+      <div class="card front"><img src="assets/logo/kp-studio-stacked-light.svg" alt="Névjegy előlap"></div>
+      <div class="card back">
+        <img src="assets/logo/kp-mark.svg" alt="">
+        <b>Vezetéknév Keresztnév</b>
+        <span class="mono">Web · Shop · Video · Visual · Apps</span>
+        <span>+40 7xx xxx xxx</span><span>hello@kpstudio.ro · kpstudio.ro</span>
+      </div>
+    </div>
+
+    <h3>Gombok és felületek</h3>
+    <div class="grid g2">
+      <div class="ui">
+        <span class="mono" style="color:var(--kp-signal-deep)">02 · Shop</span>
+        <h2 style="font-size:36px">Webshop, ami elad.</h2>
+        <p style="margin:0">Fizetés, szállítás, készlet – összekötve, kipróbálva.</p>
+        <div class="row"><a class="btn primary" href="#alkalmazas">Kérek ajánlatot</a><a class="btn ghost" href="#alkalmazas">Munkáim</a></div>
+      </div>
+      <div class="ui dark">
+        <span class="mono" style="color:var(--kp-signal)">05 · Apps</span>
+        <h2 style="font-size:36px">Software la comandă.</h2>
+        <p style="margin:0;color:#C9C5BC">Gestiune, inventar, evidențe – făcute pe măsura firmei tale.</p>
+        <div class="row"><a class="btn primary" href="#alkalmazas">Cere ofertă</a><span class="chip">Livrare în 14 zile</span></div>
+      </div>
+    </div>
+
+    <h3>Közösségi média</h3>
+    <div class="social">
+      <img class="av" src="assets/social/avatar.svg" alt="Profilkép">
+      <img src="assets/social/og-cover.svg" alt="Borítókép / megosztási kép">
+    </div>
+    <p class="cap mono">Profilkép 1024 × 1024 (körbe vágva is működik) · Borító / megosztási kép 1200 × 630</p>
+
+    <h3>E-mail aláírás</h3>
+    <div class="sig">
+      <img src="assets/icon/app-icon.svg" alt="">
+      <div><b>Vezetéknév Keresztnév</b> · KP Studio<br>Weboldal · Webshop · Reklámvideó · Reklámkép · Egyedi szoftver<br><span style="color:var(--kp-signal-deep)">+40 7xx xxx xxx · hello@kpstudio.ro</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="fajlok">
+  <div class="wrap">
+    <div class="head"><span class="mono">08 — Fájlok</span><h2>Letölthető anyagok</h2>
+      <p>Minden logó vektoros SVG (nyomdába és webre), a gyakori méretekből PNG is készült. A fájlokat a <span style="font-family:var(--kp-font-mono);font-size:.85em">scripts/build-brand.mjs</span> generálja, így a logó egy helyen módosítható.</p></div>
+    <ul class="files">
+      <li><a href="assets/logo/kp-studio-horizontal.svg">logo/kp-studio-horizontal.svg</a><span>Fekvő · világos háttérre</span></li>
+      <li><a href="assets/logo/kp-studio-horizontal-light.svg">logo/kp-studio-horizontal-light.svg</a><span>Fekvő · sötét háttérre</span></li>
+      <li><a href="assets/logo/kp-studio-horizontal-mono-ink.svg">logo/kp-studio-horizontal-mono-ink.svg</a><span>Fekvő · egyszínű sötét</span></li>
+      <li><a href="assets/logo/kp-studio-horizontal-mono-white.svg">logo/kp-studio-horizontal-mono-white.svg</a><span>Fekvő · egyszínű fehér</span></li>
+      <li><a href="assets/logo/kp-studio-stacked.svg">logo/kp-studio-stacked.svg</a><span>Álló · világos háttérre</span></li>
+      <li><a href="assets/logo/kp-studio-stacked-light.svg">logo/kp-studio-stacked-light.svg</a><span>Álló · sötét háttérre</span></li>
+      <li><a href="assets/logo/kp-mark.svg">logo/kp-mark.svg</a><span>Jel · világos háttérre</span></li>
+      <li><a href="assets/logo/kp-mark-light.svg">logo/kp-mark-light.svg</a><span>Jel · sötét háttérre</span></li>
+      <li><a href="assets/icon/app-icon.svg">icon/app-icon.svg</a><span>App ikon</span></li>
+      <li><a href="assets/icon/favicon.svg">icon/favicon.svg</a><span>Favicon</span></li>
+      <li><a href="assets/social/avatar.svg">social/avatar.svg</a><span>Profilkép</span></li>
+      <li><a href="assets/social/og-cover.svg">social/og-cover.svg</a><span>Borító / megosztási kép</span></li>
+      <li><a href="assets/png/kp-studio-horizontal.png">png/kp-studio-horizontal.png</a><span>Fekvő · PNG 2000 px, átlátszó</span></li>
+      <li><a href="assets/png/avatar-1024.png">png/avatar-1024.png</a><span>Profilkép · PNG</span></li>
+      <li><a href="assets/png/og-cover-1200x630.png">png/og-cover-1200x630.png</a><span>Borító · PNG</span></li>
+      <li><a href="brand/tokens.css">brand/tokens.css</a><span>Színek és betűk CSS változóként</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo/kp-studio-horizontal-light.svg" alt="KP Studio">
+    <span class="mono">Brand guide v1.0 · Kód + kreatív</span>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.querySelector('.toast');
+let t;
+document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', async () => {
+  const hex = b.dataset.hex;
+  try { await navigator.clipboard.writeText(hex); toast.textContent = hex + ' kimásolva'; }
+  catch { toast.textContent = hex; }
+  toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1600);
+}));
+</script>
+</body>
+</html>

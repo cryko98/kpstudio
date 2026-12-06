@@ -1,0 +1,21 @@
+/* KP Studio – design tokens. Import this file in every KP Studio web project. */
+:root {
+  /* Colour */
+  --kp-ink: #101114;          /* elsődleges sötét: szöveg, sötét háttér */
+  --kp-graphite: #2A2C31;     /* sötét felületek, kártyák ink háttéren */
+  --kp-stone: #6F6C66;        /* másodlagos szöveg világos háttéren */
+  --kp-mist: #E4E0D6;         /* vonalak, elválasztók, halvány felületek */
+  --kp-paper: #F4F1EA;        /* elsődleges világos háttér */
+  --kp-white: #FFFFFF;
+  --kp-signal: #FF4A1C;       /* kiemelő szín: gombok, a logó play jele */
+  --kp-signal-deep: #C2330B;  /* kiemelő szín SZÖVEGKÉNT világos háttéren (AA kontraszt) */
+
+  /* Typography */
+  --kp-font-display: 'Bricolage Grotesque', 'Arial Narrow', Arial, sans-serif;
+  --kp-font-body: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  --kp-font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+
+  /* Shape & rhythm */
+  --kp-radius: 4px;           /* a márka szögletes: kis lekerekítés, nincs "pill" forma */
+  --kp-space: 8px;            /* alap rács, minden köz ennek többszöröse */
+}
