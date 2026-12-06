@@ -93,7 +93,7 @@ const K = '<rect class="m" width="18" height="100"/><polygon class="m" points="6
 const P_SOLID = 'M112,0H156A31,31 0 0 1 156,62H130V100H112Z';
 const P_RING = `<path class="m" fill-rule="evenodd" d="${P_SOLID} M130,18H156A13,13 0 0 1 156,44H130Z"/>`;
 const KP_RING = K + P_RING;
-const STUDIO = '<svg class="st" viewBox="0 0 502 100"><g class="ms" stroke-width="8"><path d="M50,27A23,23 0 0 0 27,4A23,23 0 0 0 4,27A23,23 0 0 0 27,50A23,23 0 0 1 50,73A23,23 0 0 1 27,96A23,23 0 0 1 4,73"/><path d="M80,4H144M112,4V100"/><path d="M174,0V64A32,32 0 0 0 238,64V0"/><path d="M274,4H300A46,46 0 0 1 300,96H274Z"/><path d="M378,0V100"/><circle cx="456" cy="50" r="46"/></g></svg>';
+const STUDIO = '<svg class="st" viewBox="0 0 506 100"><g class="ms" stroke-width="8"><path d="M50,27A23,23 0 0 0 27,4A23,23 0 0 0 4,27A23,23 0 0 0 27,50A23,23 0 0 1 50,73A23,23 0 0 1 27,96A23,23 0 0 1 4,73"/><path d="M80,4H144M112,4V100"/><path d="M174,0V64A32,32 0 0 0 238,64V0"/><path d="M274,4H300A46,46 0 0 1 300,96H274Z"/><path d="M378,0V100"/><circle cx="456" cy="50" r="46"/></g></svg>';
 
 // pixel letters for concept 3
 const pixels = (rows, col0, cls) => rows.flatMap((r, y) => [...r].map((c, x) => c === 'X' ? `<rect class="${cls}" x="${(col0 + x) * 14}" y="${y * 14}" width="12" height="12"/>` : '')).join('');

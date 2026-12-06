@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KP Studio – Ablak változatok</title>
+<link rel="icon" href="assets/icon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#F3F2EE;color:#15161A;font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.mono{font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 40px}
+header h1{font-size:clamp(38px,6vw,68px);margin:14px 0 18px}
+header p{max-width:66ch;font-size:18.5px;color:#3A3B40;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:#F3F2EE;border-block:1px solid #DDDAD2;padding:14px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.bar .mono{color:#6B6963;margin-right:6px}
+.pal{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border:1px solid #CFCBC1;border-radius:4px;background:#fff;color:inherit;cursor:pointer}
+.pal:hover{border-color:#15161A}
+.pal:focus-visible,.dots button:focus-visible{outline:3px solid #15161A;outline-offset:2px}
+.pal[aria-pressed=true]{border-color:#15161A;box-shadow:inset 0 0 0 1px #15161A}
+.pal i{display:flex;width:34px;height:18px;border-radius:2px;overflow:hidden;border:1px solid rgba(0,0,0,.15)}
+.pal i b{flex:1}
+main{padding:40px 0 96px;display:grid;gap:40px}
+.card{background:#fff;border:1px solid #DDDAD2;border-radius:6px;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;padding:26px 28px 6px}
+.top h2{font-size:30px}
+.top .mono{color:#6B6963}
+.top .rec{background:#15161A;color:#fff;padding:4px 8px;border-radius:3px;letter-spacing:.06em}
+.desc{padding:0 28px 22px;display:grid;grid-template-columns:1.3fr 1fr;gap:8px 40px}
+.desc p{margin:8px 0 0;color:#3A3B40}
+.desc ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px;color:#3A3B40}
+.desc li{padding-left:22px;position:relative;margin-bottom:4px}
+.desc li::before{position:absolute;left:0;font-weight:600}
+.desc li.p::before{content:"+";color:#1D6B3A}
+.desc li.m::before{content:"–";color:#B3340F}
+.tiles{display:grid;grid-template-columns:1fr 1fr}
+.tile{background:var(--bg);min-height:300px;display:grid;place-items:center;padding:44px 32px;transition:background .15s}
+.tile.dark{--bg:var(--d);--main:var(--l);--acc:var(--ad)}
+.tile.light{--bg:var(--l);--main:var(--d);--acc:var(--al)}
+.tile svg{display:block;transition:fill .15s}
+.b{fill:var(--bg)}.m{fill:var(--main)}.a{fill:var(--acc)}.ms{fill:none;stroke:var(--main)}.as{fill:none;stroke:var(--acc)}.cut{stroke:var(--bg)}
+.lock{display:flex;align-items:center;gap:22px;max-width:100%}
+.lock .mk{height:74px;width:auto;flex:none}
+.lock .st{height:44px;width:auto;min-width:0;flex:0 1 auto}
+.big{height:150px;width:auto;max-width:100%}.wide{width:min(440px,100%);height:auto}
+.foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;padding:18px 28px;border-top:1px solid #DDDAD2}
+.sizes{display:flex;align-items:center;gap:16px;--bg:var(--d);--main:var(--l);--acc:var(--ad)}
+.sizes .ic{background:var(--d);border-radius:22%;display:grid;place-items:center;flex:none}
+.sizes .ic svg{width:66%;height:66%}
+.sizes .mono{color:#6B6963}
+.dots{display:flex;align-items:center;gap:8px}
+.dots .mono{color:#6B6963;margin-right:4px}
+.dots button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #CFCBC1;cursor:pointer;padding:0}
+.dots button[aria-pressed=true]{box-shadow:0 0 0 2px #15161A}
+.hex{color:#6B6963;min-width:230px}
+footer{padding:0 0 80px;color:#3A3B40}
+footer p{max-width:66ch}
+@media (max-width:820px){.tiles,.desc{grid-template-columns:1fr}.tile{min-height:220px;padding:36px 20px}.big{height:110px}.lock .mk{height:52px}.lock .st{height:30px}.lock{gap:14px}.wrap{padding:0 16px}.top,.desc,.foot{padding-left:18px;padding-right:18px}header{padding-top:48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="mono">KP Studio · Ablak irány · v3</span>
+  <h1>Ablak – hat modern változat</h1>
+  <p>A kiválasztott Ablak irány hat frissebb feldolgozása: lekerekített formák, kevesebb vonal, tömör felületek. Az összehasonlításhoz mind kobaltkékben indul, de fent az összeset, a kártyák alján egyenként átszínezheted. A <a href="variants.html">korábbi öt irány itt marad</a>.</p>
+</div></header>
+
+<div class="bar"><div class="wrap" id="global"><span class="mono">Minden logó színe:</span></div></div>
+
+<div class="wrap"><main id="cards"></main></div>
+
+<footer><div class="wrap"><p>A logók mellett látható <b>STUDIO</b> felirat minden változatnál ugyanaz a vékony vonalas betű. Ha egy irányt kiválasztasz, abból elkészítem az összes fájlt (fekvő, álló, egyszínű, ikon, profilkép, PNG-k), és a <a href="index.html">brand guide</a> is ahhoz igazodik. Két változat elemei kombinálhatók is – például a Tömör forma a Böngészőfül fülével.</p></div></footer>
+
+<script>
+const PALETTES = [
+  { id: 'signal', name: 'Narancs',  d: '#101114', l: '#F4F1EA', ad: '#FF4A1C', al: '#FF4A1C' },
+  { id: 'cobalt', name: 'Kobaltkék', d: '#0B1026', l: '#F1F4FA', ad: '#5B85FF', al: '#2450F0' },
+  { id: 'lime',   name: 'Lime',     d: '#0E1F17', l: '#F2F4E8', ad: '#B8F02C', al: '#1F8A4C' },
+  { id: 'violet', name: 'Lila',     d: '#1A1326', l: '#F4F1FA', ad: '#9B7BFF', al: '#6A3DF0' },
+  { id: 'teal',   name: 'Türkiz',   d: '#0C2226', l: '#EFF5F2', ad: '#2ED3B7', al: '#0B8A7C' },
+  { id: 'yellow', name: 'Sárga',    d: '#121212', l: '#F7F5EE', ad: '#FFD21F', al: '#C98A00' },
+  { id: 'pink',   name: 'Magenta',  d: '#1C0F1A', l: '#FAF1F4', ad: '#FF4D94', al: '#D81E6B' },
+];
+
+// shared letter shapes (100 units tall)
+const K = '<rect class="m" width="18" height="100"/><polygon class="m" points="68,0 92,0 50,50 92,100 68,100 26,50"/>';
+const P_SOLID = 'M112,0H156A31,31 0 0 1 156,62H130V100H112Z';
+const P_RING = `<path class="m" fill-rule="evenodd" d="${P_SOLID} M130,18H156A13,13 0 0 1 156,44H130Z"/>`;
+const KP_RING = K + P_RING;
+const STUDIO = '<svg class="st" viewBox="0 0 506 100"><g class="ms" stroke-width="8"><path d="M50,27A23,23 0 0 0 27,4A23,23 0 0 0 4,27A23,23 0 0 0 27,50A23,23 0 0 1 50,73A23,23 0 0 1 27,96A23,23 0 0 1 4,73"/><path d="M80,4H144M112,4V100"/><path d="M174,0V64A32,32 0 0 0 238,64V0"/><path d="M274,4H300A46,46 0 0 1 300,96H274Z"/><path d="M378,0V100"/><circle cx="456" cy="50" r="46"/></g></svg>';
+
+// pixel letters for concept 3
+const pixels = (rows, col0, cls) => rows.flatMap((r, y) => [...r].map((c, x) => c === 'X' ? `<rect class="${cls}" x="${(col0 + x) * 14}" y="${y * 14}" width="12" height="12"/>` : '')).join('');
+const PX_K = ['X...X', 'X..X.', 'X.X..', 'XX...', 'X.X..', 'X..X.', 'X...X'];
+const PX_P = ['XXXX.', 'X...X', 'X...X', 'XXXX.', 'X....', 'X....', 'X....'];
+
+// letters in any class; modern pointer with a background-coloured halo
+const kp = cls => K.replaceAll('class="m"', 'class="' + cls + '"') + '<path class="' + cls + '" fill-rule="evenodd" d="' + P_SOLID + ' M130,18H156A13,13 0 0 1 156,44H130Z"/>';
+const at = (x, y, sc, inner) => '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' + inner + '</g>';
+const PTR = '0,0 0,50 14,38 36,38';
+const cursor = (x, y, sc = 1) => at(x, y, sc, '<polygon points="' + PTR + '" style="fill:var(--bg);stroke:var(--bg)" stroke-width="18" stroke-linejoin="round"/><polygon points="' + PTR + '" style="fill:var(--acc);stroke:var(--acc)" stroke-width="7" stroke-linejoin="round"/>');
+const dots = (x, y, r, gap, first, rest) => [0, 1, 2].map(i => '<circle class="' + (i ? rest : first) + '" cx="' + (x + i * gap) + '" cy="' + y + '" r="' + r + '"/>').join('');
+const studioIn = (x, y, sc, sw) => at(x, y, sc, '<g class="ms" stroke-width="' + sw + '"><path d="M50,27A23,23 0 0 0 27,4A23,23 0 0 0 4,27A23,23 0 0 0 27,50A23,23 0 0 1 50,73A23,23 0 0 1 27,96A23,23 0 0 1 4,73"/><path d="M80,4H144M112,4V100"/><path d="M174,0V64A32,32 0 0 0 238,64V0"/><path d="M274,4H300A46,46 0 0 1 300,96H274Z"/><path d="M378,0V100"/><circle cx="456" cy="50" r="46"/></g>');
+
+const CONCEPTS = [
+  {
+    name: 'Lekerekített keret', pal: 'cobalt', box: [268, 206], tag: 'Az eredeti, modernebben',
+    svg: '<rect class="ms" x="7" y="7" width="226" height="166" rx="36" stroke-width="14"/>' + dots(42, 40, 7, 23, 'a', 'm') + at(56.5, 74, .68, kp('m')) + cursor(214, 146),
+    text: 'Az előző Ablak letisztítva: lekerekített sarkok, eltűnt a címsor vonala, a kurzor egyszerűbb és puhább. Könnyed, levegős forma.',
+    pros: ['A legközelebb áll ahhoz, amit kiválasztottál', 'Világos és sötét háttéren ugyanúgy működik'], cons: ['A vonalas keret kis méretben vékonyodik'],
+  },
+  {
+    name: 'Tömör', pal: 'cobalt', box: [268, 216], tag: 'App-ikon hatás',
+    svg: '<rect class="m" width="240" height="190" rx="40"/>' + dots(38, 36, 7.5, 24, 'a', 'b') + at(36, 70, .9, kp('b')) + cursor(214, 156),
+    text: 'A keret helyett egy tömör, lekerekített ablak, amelyből a KP ki van vágva. Úgy néz ki, mint egy telefonos alkalmazás ikonja – erős, mai forma.',
+    pros: ['Messziről és nagyon kicsiben is felismerhető', 'Profilképként és app ikonként szinte változtatás nélkül használható'], cons: ['Súlyosabb, kevésbé „könnyed” jel'],
+  },
+  {
+    name: 'Kétszínű', pal: 'cobalt', box: [240, 190], tag: 'Színes címsor',
+    svg: '<rect class="m" width="240" height="190" rx="36"/><path class="a" d="M0,36A36,36 0 0 1 36,0H204A36,36 0 0 1 240,36V54H0Z"/>' + dots(34, 28, 7, 23, 'b', 'b') + at(40.5, 79, .85, kp('b')),
+    text: 'Tömör ablak, amelynek a címsora a kiemelő színt kapja. Nincs kurzor, csak két folt és a monogram – a legegyszerűbb, legnyugodtabb változat.',
+    pros: ['A szín nagy felületen jelenik meg, így a márkaszín jobban megjegyezhető', 'Nagyon tiszta, kevés részlet'], cons: ['Kurzor nélkül kevésbé „kattintható”, inkább csak ablak'],
+  },
+  {
+    name: 'Böngészőfül', pal: 'cobalt', box: [240, 200], tag: 'Weboldal',
+    svg: '<rect class="m" width="112" height="72" rx="22"/><rect class="m" y="36" width="240" height="164" rx="30"/><path class="m" d="M112,36H130A18,18 0 0 1 112,18Z"/><circle class="a" cx="28" cy="19" r="8"/><rect class="b" x="46" y="15" width="40" height="8" rx="4"/><path style="fill:none;stroke:var(--main)" stroke-width="7" stroke-linecap="round" d="M146,8V30M135,19H157"/><rect class="b" x="20" y="54" width="200" height="24" rx="12"/><circle class="a" cx="36" cy="66" r="5"/>' + at(54.5, 100, .7, kp('b')),
+    text: 'Az ablak tetején egy böngészőfül áll ki a kiemelő pöttyel, mellette az „új lap” plusz jele, alatta a címsor. Ettől azonnal weboldalra gondol az ember, nem általában programra.',
+    pros: ['A legerősebb „weboldal” üzenet', 'A fül formája miatt a körvonal is egyedi'], cons: ['Az egyedi szoftverre kevésbé utal'],
+  },
+  {
+    name: 'Rétegek', pal: 'cobalt', box: [252, 198], tag: 'Web + app + kreatív',
+    svg: '<rect class="a" x="48" y="0" width="200" height="150" rx="30"/><rect class="m cut" x="4" y="44" width="200" height="150" rx="30" stroke-width="8"/>' + dots(34, 72, 6.5, 21, 'b', 'b') + at(36.5, 104, .72, kp('b')),
+    text: 'Két egymásra csúsztatott ablak: elöl a monogram, mögötte egy második a kiemelő színben. Azt sugallja, hogy többféle dolog készül itt – weboldal, alkalmazás, kreatív anyag.',
+    pros: ['Mélysége van, mégis lapos és egyszerű', 'A „több szolgáltatás egy helyről” gondolatot is hordozza'], cons: ['A hátsó ablak miatt aszimmetrikus, igényesebb az elhelyezése'],
+  },
+  {
+    name: 'Címsor', pal: 'cobalt', box: [262, 122], tag: 'Az egész logó egy keresősáv',
+    svg: '<rect class="ms" x="6" y="6" width="250" height="110" rx="55" stroke-width="12"/>' + at(44, 31, .6, kp('m')) + '<circle class="a" cx="206" cy="61" r="34"/><path transform="translate(206 61)" style="fill:none;stroke:var(--bg)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-13,0H12M1,-12L13,0L1,12"/>',
+    lock: { box: [616, 122], svg: '<rect class="ms" x="6" y="6" width="604" height="110" rx="55" stroke-width="12"/>' + at(44, 31, .6, kp('m')) + studioIn(188, 31, .6, 11) + '<circle class="a" cx="560" cy="61" r="34"/><path transform="translate(560 61)" style="fill:none;stroke:var(--bg)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-13,0H12M1,-12L13,0L1,12"/>' },
+    text: 'Nem ablak, hanem a böngésző címsora: a teljes „KP STUDIO” név egy lekerekített sávban áll, a végén egy „mehet” gombbal. Rövid változatban csak a KP marad benne.',
+    pros: ['A legmodernebb, legletisztultabb irány', 'Weboldal fejlécében nagyon természetesen hat'], cons: ['Fekvő forma: négyzetes helyre csak a rövid változat fér', 'Ikonként a legkevésbé egyedi'],
+  },
+];
+
+const cards = document.getElementById('cards');
+const draw = (c, cls) => `<svg class="${cls}" viewBox="0 0 ${c.box[0]} ${c.box[1]}" role="img" aria-label="KP ${c.name}">${c.svg}</svg>`;
+const swatch = p => `<i><b style="background:${p.d}"></b><b style="background:${p.ad}"></b><b style="background:${p.l}"></b></i>`;
+
+CONCEPTS.forEach((c, i) => {
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="top"><span class="mono">${String(i + 1).padStart(2, '0')}</span><h2>${c.name}</h2><span class="mono">${c.tag}</span></div>
+    <div class="desc"><p>${c.text.replace('<', '&lt;').replace(' > ', ' &gt; ')}</p><ul>${c.pros.map(t => `<li class="p">${t}</li>`).join('')}${c.cons.map(t => `<li class="m">${t}</li>`).join('')}</ul></div>
+    <div class="tiles">
+      <div class="tile dark">${draw(c, 'big')}</div>
+      <div class="tile light">${c.lock ? draw({ name: c.name, box: c.lock.box, svg: c.lock.svg }, 'wide') : `<div class="lock">${draw(c, 'mk')}${STUDIO}</div>`}</div>
+    </div>
+    <div class="foot">
+      <div class="sizes"><span class="mono">Ikonként:</span>${[64, 32, 16].map(s => `<span class="ic" style="width:${s}px;height:${s}px">${draw(c, '')}</span>`).join('')}</div>
+      <span class="hex mono"></span>
+      <div class="dots"><span class="mono">Szín:</span>${PALETTES.map(p => `<button data-pal="${p.id}" title="${p.name}" aria-label="${p.name}" style="background:linear-gradient(135deg,${p.d} 50%,${p.ad} 50%)"></button>`).join('')}</div>
+    </div>`;
+  cards.append(el);
+  el.addEventListener('click', e => { const b = e.target.closest('[data-pal]'); if (b) { apply(el, b.dataset.pal); setGlobal(null); } });
+  apply(el, c.pal);
+});
+
+function apply(el, id) {
+  const p = PALETTES.find(x => x.id === id);
+  for (const k of ['d', 'l', 'ad', 'al']) el.style.setProperty('--' + k, p[k]);
+  el.querySelectorAll('[data-pal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pal === id));
+  el.querySelector('.hex').textContent = `${p.name} · ${p.d} · ${p.l} · ${p.ad}`;
+}
+
+const global = document.getElementById('global');
+global.insertAdjacentHTML('beforeend',
+  
+  PALETTES.map(p => `<button class="pal" data-g="${p.id}" aria-pressed="${p.id === 'cobalt'}">${swatch(p)}${p.name}</button>`).join(''));
+function setGlobal(id) { global.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+global.addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const id = b.dataset.g;
+  [...cards.children].forEach((el, i) => apply(el, id === 'mix' ? CONCEPTS[i].pal : id));
+  setGlobal(id);
+});
+</script>
+</body>
+</html>

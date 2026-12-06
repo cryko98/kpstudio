@@ -8,7 +8,7 @@ A **KP Studio** arculata: logó, színek, tipográfia, hangnem és minden letöl
 
 A teljes, képes arculati kézikönyv az [`index.html`](index.html) – nyisd meg böngészőben, vagy kapcsold be a GitHub Pages-t a repón (Settings → Pages → Branch: `main`, mappa: `/root`), és online is elérhető lesz.
 
-**Logóváltozatok:** a [`variants.html`](variants.html) oldalon öt logóirány és hét színvilág hasonlítható össze, a színek kattintással válthatók.
+**Logóváltozatok:** a [`variants.html`](variants.html) oldalon öt logóirány és hét színvilág hasonlítható össze, a színek kattintással válthatók. A kiválasztott Ablak irány hat modern változata az [`ablak.html`](ablak.html) oldalon van.
 
 ## Mit csinál a KP Studio
 
