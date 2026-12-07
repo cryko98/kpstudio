@@ -381,6 +381,8 @@ section{padding:104px 0}
 /* apps */
 .apps{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
 .apps ul{list-style:none;padding:0;margin:28px 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.apps ul{margin-bottom:24px}
+.apps .any{font-weight:600;font-size:18px;border-left:3px solid var(--teal-deep);padding-left:16px;margin:0 0 32px;max-width:44ch}
 .apps li{padding-left:22px;position:relative}
 .apps li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--teal-deep)}
 .inv{background:var(--ink);color:var(--paper);border-radius:10px;padding:22px;box-shadow:0 34px 70px -40px rgba(12,34,38,.7);font-size:14.5px}

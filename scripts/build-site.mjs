@@ -48,7 +48,7 @@ const T = {
       ['Refresh', 'Webshop- és weboldal-korszerűsítés', 'Elavult webshop vagy weboldal felújítása: mai megjelenés, gyorsabb működés, telefonon is kényelmes vásárlás – a meglévő termékek és tartalmak megtartásával.', ['Új megjelenés', 'Mobilbarát', 'Gyorsabb betöltés', 'Adatok megtartása']],
       ['Motion', 'Motion design reklámvideók', 'Animált reklámvideók forgatás nélkül: a terméked, ajánlatod vagy márkád mozgó grafikával, közösségi médiára és weboldalra.', ['Közösségi hirdetés', 'Termékanimáció', 'Logóanimáció', 'Magyarázó videó']],
       ['Visual', 'Reklámképek', 'Hirdetéskreatívok, bannerek, közösségi posztok és termékvizuálok egységes arculattal.', ['Hirdetéskreatív', 'Banner', 'Posztsablonok', 'Termékvizuál']],
-      ['Apps', 'Egyedi céges szoftver', 'Cégre szabott belső programok: leltárkezelő, nyilvántartó, munkalap- vagy ajánlatkezelő – pont úgy, ahogy ti dolgoztok.', ['Leltár', 'Nyilvántartás', 'Riportok', 'Jogosultságok']],
+      ['Apps', 'Egyedi céges szoftver', 'Cégre szabott belső programok: leltárkezelő, nyilvántartó, munkalap- vagy ajánlatkezelő – vagy bármi más, amire a vállalkozásodban szükség van. Megbeszéljük, megtervezzük, és én kivitelezem.', ['Leltár', 'Nyilvántartás', 'Riportok', 'Jogosultságok']],
     ],
     mHead: ['Motion design', 'Reklámvideó, amit nem kell leforgatni', 'A motion design animált grafika: nincs kamera, nincs stáb, a jelenetek számítógépen készülnek. Az alábbi bemutató jelenetek kitalált márkákhoz készültek, és élőben futnak a böngésződben.'],
     fict: 'Fiktív márka', caps: ['Termékreklám · 16:9', 'Közösségi hirdetés · 9:16', 'Logóanimáció'], pause: 'Lejátszás / szünet',
@@ -63,6 +63,7 @@ const T = {
       ['Weboldal · HU/RO', 'Villanybekötéssel foglalkozó Hargita megyei cég kétnyelvű weboldala, ajánlatkéréssel.'],
     ],
     aHead: ['Egyedi szoftver', 'Program, ami úgy működik, ahogy a céged', 'Ha a táblázatok és a papírok már nem elegek, készítek egy saját belső alkalmazást: böngészőből és telefonról is elérhető, és csak azt tudja, amire szükségetek van.'],
+    aAny: 'Vagy bármi más, amire a vállalkozásodban szükség van: megbeszéljük, megtervezzük, és én kivitelezem.',
     aList: ['Leltár- és készletkezelés', 'Ügyfél- és partnernyilvántartás', 'Munkalapok, feladatok', 'Ajánlat- és rendeléskezelés', 'Riportok, kimutatások', 'Felhasználói jogosultságok'],
     inv: { title: 'Raktár – készlet', add: '+ Új tétel', k: [['Cikkek', '248'], ['Készletérték', '84 200 lei'], ['Alacsony készlet', '3']], th: ['Cikk', 'Készlet', 'Szint', 'Állapot'], rows: [['Csavar M8 × 40', '1 240 db', 85, 'Rendben'], ['Tömítőgyűrű 22 mm', '36 db', 12, 'Rendelni kell'], ['Kábel 3 × 2,5', '410 m', 60, 'Rendben'], ['Szűrőbetét A4', '92 db', 44, 'Rendben']], cap: 'Illusztráció – példa egy leltárkezelő felületére' },
     pHead: ['Folyamat', 'Négy lépés az ötlettől az élesítésig', 'A legtöbb munka néhány nap vagy 1–2 hét alatt elkészül, szolgáltatástól függően. A pontos határidőt az ajánlatban rögzítem.'],
@@ -95,7 +96,7 @@ const T = {
       ['Refresh', 'Modernizare magazin online și site', 'Modernizarea unui magazin online sau a unui site învechit: aspect actual, funcționare mai rapidă, cumpărături comode și pe telefon – cu păstrarea produselor și a conținutului existent.', ['Design nou', 'Optimizat pentru mobil', 'Încărcare mai rapidă', 'Păstrarea datelor']],
       ['Motion', 'Reclame video motion design', 'Reclame video animate, fără filmare: produsul, oferta sau brandul tău în grafică animată, pentru social media și site.', ['Reclamă social media', 'Animație de produs', 'Animație de logo', 'Video explicativ']],
       ['Visual', 'Imagini publicitare', 'Creative pentru reclame, bannere, postări social media și vizualuri de produs, cu identitate unitară.', ['Creative reclame', 'Bannere', 'Șabloane postări', 'Vizual de produs']],
-      ['Apps', 'Software la comandă', 'Aplicații interne făcute pe măsura firmei: gestiune de stoc, evidențe, fișe de lucru sau oferte – exact pe modul vostru de lucru.', ['Stocuri', 'Evidențe', 'Rapoarte', 'Roluri și permisiuni']],
+      ['Apps', 'Software la comandă', 'Aplicații interne făcute pe măsura firmei: gestiune de stoc, evidențe, fișe de lucru sau oferte – sau orice altceva are nevoie afacerea ta. Discutăm, proiectăm, iar eu realizez.', ['Stocuri', 'Evidențe', 'Rapoarte', 'Roluri și permisiuni']],
     ],
     mHead: ['Motion design', 'Reclame video fără filmare', 'Motion design înseamnă grafică animată: fără cameră și fără echipă de filmare, scenele se construiesc pe calculator. Scenele demonstrative de mai jos sunt făcute pentru branduri fictive și rulează live în browserul tău.'],
     fict: 'Brand fictiv', caps: ['Reclamă de produs · 16:9', 'Reclamă social media · 9:16', 'Animație de logo'], pause: 'Redare / pauză',
@@ -110,6 +111,7 @@ const T = {
       ['Site de prezentare · HU/RO', 'Site bilingv pentru o firmă de branșamente electrice din județul Harghita, cu cerere de ofertă.'],
     ],
     aHead: ['Software la comandă', 'Aplicații care lucrează ca firma ta', 'Când tabelele și hârtiile nu mai ajung, construiesc o aplicație internă proprie: accesibilă din browser și de pe telefon, cu exact funcțiile de care aveți nevoie.'],
+    aAny: 'Sau orice altceva are nevoie afacerea ta: discutăm, proiectăm, iar eu realizez.',
     aList: ['Gestiune de stoc și inventar', 'Evidența clienților și partenerilor', 'Fișe de lucru, sarcini', 'Oferte și comenzi', 'Rapoarte și situații', 'Roluri și permisiuni'],
     inv: { title: 'Depozit – stoc', add: '+ Articol nou', k: [['Articole', '248'], ['Valoare stoc', '84 200 lei'], ['Stoc redus', '3']], th: ['Articol', 'Stoc', 'Nivel', 'Stare'], rows: [['Șurub M8 × 40', '1 240 buc', 85, 'În regulă'], ['Garnitură 22 mm', '36 buc', 12, 'De comandat'], ['Cablu 3 × 2,5', '410 m', 60, 'În regulă'], ['Filtru A4', '92 buc', 44, 'În regulă']], cap: 'Ilustrație – exemplu de interfață pentru gestiune de stoc' },
     pHead: ['Proces', 'Patru pași de la idee la lansare', 'Majoritatea lucrărilor sunt gata în câteva zile sau în 1–2 săptămâni, în funcție de serviciu. Termenul exact îl trec în ofertă.'],
@@ -228,6 +230,7 @@ function home(lang) {
   <div class="reveal">
     <div class="head" style="margin-bottom:0"><span class="mono">${t.aHead[0]}</span><h2>${t.aHead[1]}</h2><p>${t.aHead[2]}</p></div>
     <ul>${t.aList.map(x => `<li>${x}</li>`).join('')}</ul>
+    <p class="any">${t.aAny}</p>
     <a class="btn dark" href="#quote">${t.cta}</a>
   </div>
   <figure class="reveal" style="margin:0;--rd:.1s">
