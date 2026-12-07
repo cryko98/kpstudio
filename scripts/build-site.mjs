@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // ── Business data: replace every [bracketed] placeholder ───────────────────
 export const SITE = {
-  url: '',                              // e.g. 'https://kpstudio.ro' – enables canonical / hreflang / social image tags
+  url: 'https://kpstudio.vercel.app',                              // e.g. 'https://kpstudio.ro' – enables canonical / hreflang / social image tags
   email: 'hello@kpstudio.ro',           // PLACEHOLDER – the quote form sends here
   phone: '[+40 7xx xxx xxx]',
   legalName: 'Koncz Patrik PFA',
@@ -32,8 +32,8 @@ const FILES = {
 
 const T = {
   hu: {
-    title: 'KP Studio – weboldal, webshop, motion reklám és egyedi szoftver',
-    desc: 'KP Studio: weboldalkészítés, webshopkészítés, SEO optimalizálás, webshop-korszerűsítés, motion design reklámvideók, reklámképek és cégre szabott belső szoftverek Romániában, magyarul és románul.',
+    title: 'Weboldalkészítés, webshop, SEO és motion reklám | KP Studio',
+    desc: 'Weboldalkészítés, webshop készítés, SEO, motion design reklámvideók és egyedi céges szoftver Romániában – magyarul és románul. Kérj ajánlatot!',
     nav: ['Szolgáltatások', 'Motion', 'Munkáim', 'Egyedi szoftver', 'Folyamat'], cta: 'Ajánlatot kérek', menu: 'Menü',
     eyebrow: 'Digitális stúdió · Románia',
     h1: 'Weboldal, webshop, motion reklám és egyedi szoftver – <em>egy kézből.</em>',
@@ -67,13 +67,20 @@ const T = {
     inv: { title: 'Raktár – készlet', add: '+ Új tétel', k: [['Cikkek', '248'], ['Készletérték', '84 200 lei'], ['Alacsony készlet', '3']], th: ['Cikk', 'Készlet', 'Szint', 'Állapot'], rows: [['Csavar M8 × 40', '1 240 db', 85, 'Rendben'], ['Tömítőgyűrű 22 mm', '36 db', 12, 'Rendelni kell'], ['Kábel 3 × 2,5', '410 m', 60, 'Rendben'], ['Szűrőbetét A4', '92 db', 44, 'Rendben']], cap: 'Illusztráció – példa egy leltárkezelő felületére' },
     pHead: ['Folyamat', 'Négy lépés az ötlettől az élesítésig', 'A legtöbb munka néhány nap vagy 1–2 hét alatt elkészül, szolgáltatástól függően. A pontos határidőt az ajánlatban rögzítem.'],
     steps: [['Egyeztetés', 'Megbeszéljük, mire van szükséged, kinek szól és mi a cél.'], ['Ajánlat és terv', 'Írásos ajánlatot kapsz árral, határidővel és a munka tartalmával.'], ['Készítés', 'Dolgozom, közben látod a haladást, és bármikor visszajelezhetsz.'], ['Átadás és támogatás', 'Élesítés, betanítás – és utána is elérsz, ha kérdés vagy módosítás van.']],
+    faq: ['GYIK', 'Gyakori kérdések', [
+      ['Mennyi idő alatt készül el egy weboldal vagy webshop?', 'Szolgáltatástól függően néhány nap vagy 1–2 hét. Egy egyszerűbb weboldal vagy reklámanyag napok alatt elkészülhet, egy webshop vagy egyedi szoftver jellemzően 1–2 hét. A pontos határidőt az írásos ajánlat tartalmazza.'],
+      ['Mennyibe kerül a weboldalkészítés vagy a webshop készítés?', 'Az ár a munka méretétől és tartalmától függ, ezért minden megkeresésre egyedi, írásos ajánlatot adok. Az ajánlatkérés ingyenes, és semmire nem kötelez.'],
+      ['Meglévő weboldalt vagy webshopot is vállalsz?', 'Igen. Kérhetsz SEO optimalizálást, gyorsítást vagy teljes korszerűsítést is – a meglévő termékek és tartalmak megtartásával, hogy ne kelljen mindent elölről kezdeni.'],
+      ['Milyen nyelven készül az oldal, és hol dolgozol?', 'Magyarul, románul vagy többnyelvűen készítek oldalakat. Online dolgozom, így Románia bármely részéről tudunk együtt dolgozni; a kapcsolattartás magyarul és románul megy.'],
+      ['Mi az a motion design reklámvideó?', 'Animált grafikából készülő reklám: nincs forgatás, a jelenetek számítógépen készülnek a terméked képeiből, a logódból és a szövegeidből. Közösségi hirdetésnek, termékbemutatónak és weboldalra is jó.'],
+    ]],
     qHead: ['Ajánlatkérés', 'Mondd el, mire van szükséged', 'Az ajánlatkérés ingyenes, és semmire nem kötelez. Írd le pár mondatban a tervedet, és visszajelzek.'],
     f: { name: 'Név', email: 'E-mail', phone: 'Telefon', company: 'Cég', service: 'Milyen szolgáltatás érdekel?', budget: 'Költségkeret (nem kötelező)', budgets: ['Még nem tudom', '1 000 lej alatt', '1 000 – 5 000 lej', '5 000 – 15 000 lej', '15 000 lej felett'], message: 'Miben segíthetek?', consent: ['Elolvastam és tudomásul vettem az ', 'adatkezelési tájékoztatót', '.'], send: 'Ajánlatkérés elküldése', subject: 'Ajánlatkérés', ok: 'Köszönöm! Megkaptam az üzeneted, hamarosan jelentkezem.', mail: 'Megnyílt a levelezőprogramod az előre kitöltött üzenettel – ott kattints a Küldés gombra.', err: 'Nem sikerült elküldeni. Kérlek, írj közvetlenül e-mailben.' },
     foot: { about: 'Weboldal, webshop, motion reklám, reklámkép és egyedi szoftver – magyarul és románul.', c1: 'Oldal', c2: 'Jogi információk', c3: 'Cégadatok', terms: 'Felhasználási feltételek', privacy: 'Adatkezelési tájékoztató', cookie: 'Cookie szabályzat', anpc: 'ANPC – fogyasztóvédelem', sal: 'ANPC – SAL (alternatív vitarendezés)', seat: 'Székhely', slogan: 'Kód + kreatív.', back: 'Vissza a főoldalra' },
   },
   ro: {
-    title: 'KP Studio – site-uri, magazine online, reclame motion și software la comandă',
-    desc: 'KP Studio: creare site-uri web, magazine online, optimizare SEO, modernizare magazine online, reclame video motion design, imagini publicitare și aplicații interne la comandă, în România, în română și maghiară.',
+    title: 'Creare site-uri, magazine online, SEO, motion | KP Studio',
+    desc: 'Creare site-uri web, magazine online, optimizare SEO, reclame motion design și software la comandă în România. Cere ofertă gratuită!',
     nav: ['Servicii', 'Motion', 'Portofoliu', 'Software la comandă', 'Proces'], cta: 'Cere ofertă', menu: 'Meniu',
     eyebrow: 'Studio digital · România',
     h1: 'Site-uri, magazine online, reclame motion și software la comandă – <em>dintr-un singur loc.</em>',
@@ -107,6 +114,13 @@ const T = {
     inv: { title: 'Depozit – stoc', add: '+ Articol nou', k: [['Articole', '248'], ['Valoare stoc', '84 200 lei'], ['Stoc redus', '3']], th: ['Articol', 'Stoc', 'Nivel', 'Stare'], rows: [['Șurub M8 × 40', '1 240 buc', 85, 'În regulă'], ['Garnitură 22 mm', '36 buc', 12, 'De comandat'], ['Cablu 3 × 2,5', '410 m', 60, 'În regulă'], ['Filtru A4', '92 buc', 44, 'În regulă']], cap: 'Ilustrație – exemplu de interfață pentru gestiune de stoc' },
     pHead: ['Proces', 'Patru pași de la idee la lansare', 'Majoritatea lucrărilor sunt gata în câteva zile sau în 1–2 săptămâni, în funcție de serviciu. Termenul exact îl trec în ofertă.'],
     steps: [['Discuție', 'Stabilim ce ai nevoie, cui te adresezi și care este scopul.'], ['Ofertă și plan', 'Primești o ofertă scrisă cu preț, termen și conținutul lucrării.'], ['Realizare', 'Lucrez, iar tu vezi progresul și poți da feedback oricând.'], ['Lansare și suport', 'Lansare, instruire – și rămân disponibil pentru întrebări sau modificări.']],
+    faq: ['Întrebări frecvente', 'Întrebări frecvente', [
+      ['În cât timp este gata un site sau un magazin online?', 'În funcție de serviciu, în câteva zile sau în 1–2 săptămâni. Un site simplu sau un material publicitar poate fi gata în câteva zile, iar un magazin online sau o aplicație la comandă durează de obicei 1–2 săptămâni. Termenul exact este trecut în oferta scrisă.'],
+      ['Cât costă crearea unui site web sau a unui magazin online?', 'Prețul depinde de dimensiunea și conținutul lucrării, de aceea pentru fiecare solicitare fac o ofertă scrisă, personalizată. Cererea de ofertă este gratuită și nu te obligă la nimic.'],
+      ['Lucrezi și cu site-uri sau magazine online existente?', 'Da. Poți cere optimizare SEO, îmbunătățirea vitezei sau o modernizare completă – cu păstrarea produselor și a conținutului existent, ca să nu o iei de la zero.'],
+      ['În ce limbă se face site-ul și unde lucrezi?', 'Fac site-uri în română, în maghiară sau multilingve. Lucrez online, deci putem colabora din orice parte a României; comunicarea se face în română sau în maghiară.'],
+      ['Ce este o reclamă video motion design?', 'O reclamă realizată din grafică animată: fără filmare, scenele se construiesc pe calculator din imaginile produsului, din logo și din textele tale. Potrivită pentru reclame pe social media, prezentări de produs și pentru site.'],
+    ]],
     qHead: ['Cere ofertă', 'Spune-mi de ce ai nevoie', 'Cererea de ofertă este gratuită și nu te obligă la nimic. Descrie pe scurt proiectul și revin cu un răspuns.'],
     f: { name: 'Nume', email: 'E-mail', phone: 'Telefon', company: 'Firmă', service: 'Ce serviciu te interesează?', budget: 'Buget (opțional)', budgets: ['Încă nu știu', 'Sub 1 000 lei', '1 000 – 5 000 lei', '5 000 – 15 000 lei', 'Peste 15 000 lei'], message: 'Cu ce te pot ajuta?', consent: ['Am citit și am luat la cunoștință ', 'Politica de confidențialitate', '.'], send: 'Trimite cererea', subject: 'Cerere de ofertă', ok: 'Mulțumesc! Am primit mesajul și revin în curând.', mail: 'S-a deschis aplicația ta de e-mail cu mesajul precompletat – apasă Trimite acolo.', err: 'Trimiterea nu a reușit. Te rog scrie-mi direct pe e-mail.' },
     foot: { about: 'Site-uri, magazine online, reclame motion, imagini publicitare și software la comandă – în română și maghiară.', c1: 'Pagină', c2: 'Informații legale', c3: 'Date de identificare', terms: 'Termeni și condiții', privacy: 'Politica de confidențialitate', cookie: 'Politica de cookie-uri', anpc: 'ANPC – protecția consumatorilor', sal: 'ANPC – SAL (soluționarea alternativă a litigiilor)', seat: 'Sediu', slogan: 'Cod + creativ.', back: 'Înapoi la pagina principală' },
@@ -233,6 +247,11 @@ function home(lang) {
   <div class="steps">${t.steps.map(([a, b], i) => `<div class="step reveal" style="--rd:${i * .08}s"><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>
 </div></section>
 
+<section id="faq"><div class="wrap">
+  ${head([t.faq[0], t.faq[1]])}
+  <div class="faq-list">${t.faq[2].map(([q, a]) => `<details class="reveal"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+</div></section>
+
 <section id="quote" class="s-ink"><div class="wrap quote">
   <div class="info reveal">
     <div class="head" style="margin-bottom:0"><span class="mono">${t.qHead[0]}</span><h2>${t.qHead[1]}</h2><p>${t.qHead[2]}</p></div>
@@ -254,7 +273,7 @@ function home(lang) {
 </div></section>`;
 }
 
-function page(lang, key, { title, desc, body }) {
+function page(lang, key, { title, desc, body, head = '' }) {
   const t = T[lang], base = lang === 'ro' ? '../' : '';
   const link = (l, k) => (lang === 'ro' ? (l === 'ro' ? '' : '../') : (l === 'ro' ? 'ro/' : '')) + FILES[k][l];
   const homeHref = key === 'home' ? '' : FILES.home[lang];
@@ -265,7 +284,11 @@ function page(lang, key, { title, desc, body }) {
 <link rel="alternate" hreflang="ro" href="${abs('ro', key)}">
 <link rel="alternate" hreflang="x-default" href="${abs('hu', key)}">
 <meta property="og:url" content="${abs(lang, key)}">
-<meta property="og:image" content="${SITE.url}/assets/png/og-cover-1200x630.png">` : '';
+<meta property="og:image" content="${SITE.url}/assets/png/og-cover-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KP Studio">
+<meta name="twitter:image" content="${SITE.url}/assets/png/og-cover-1200x630.png">` : '';
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -274,7 +297,14 @@ function page(lang, key, { title, desc, body }) {
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#0C2226">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Koncz Patrik">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KP Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta property="og:locale:alternate" content="${lang === 'ro' ? 'hu_HU' : 'ro_RO'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:locale" content="${lang === 'ro' ? 'ro_RO' : 'hu_HU'}">${seo}
@@ -283,13 +313,13 @@ function page(lang, key, { title, desc, body }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${base}assets/site.css">
+<link rel="stylesheet" href="${base}assets/site.css">${head}
 </head>
 <body>
 <a class="sr" href="#main">${lang === 'ro' ? 'Sari la conținut' : 'Ugrás a tartalomra'}</a>
 <header class="nav"><div class="wrap">
   <a class="logo" href="${homeHref || '#main'}" aria-label="KP Studio"><img src="${base}assets/logo/kp-studio-horizontal-light.svg" alt="KP Studio" width="742" height="100"></a>
-  <nav aria-label="${t.menu}">${t.nav.map((n, i) => `<a href="${homeHref}#${IDS[i]}">${n}</a>`).join('')}</nav>
+  <nav aria-label="${t.menu}">${t.nav.map((n, i) => `<a href="${homeHref}#${IDS[i]}">${n}</a>`).join('')}<a class="m-cta" href="${homeHref}#quote">${t.cta}</a></nav>
   <div class="lang" aria-label="Language"><a href="${link('hu', key)}" lang="hu" hreflang="hu"${lang === 'hu' ? ' aria-current="true"' : ''}>HU</a><a href="${link('ro', key)}" lang="ro" hreflang="ro"${lang === 'ro' ? ' aria-current="true"' : ''}>RO</a></div>
   <a class="btn primary" href="${homeHref}#quote">${t.cta}</a>
   <button class="burger" type="button" aria-label="${t.menu}" aria-expanded="false"><span></span></button>
@@ -310,10 +340,24 @@ function page(lang, key, { title, desc, body }) {
 `;
 }
 
+function structured(lang) {
+  const t = T[lang], u = SITE.url, home = u + (lang === 'ro' ? '/ro/' : '/');
+  const data = [
+    { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': u + '/#business', name: 'KP Studio', legalName: SITE.legalName, url: home,
+      logo: u + '/assets/png/app-icon-512.png', image: u + '/assets/png/og-cover-1200x630.png', description: t.desc, slogan: t.foot.slogan,
+      founder: { '@type': 'Person', name: 'Koncz Patrik' }, address: { '@type': 'PostalAddress', addressCountry: 'RO' },
+      areaServed: { '@type': 'Country', name: 'Romania' }, knowsLanguage: ['hu', 'ro'],
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: t.sHead[0], itemListElement: t.services.map(([, name, text]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: text, areaServed: 'RO' } })) } },
+    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': u + '/#website', url: u + '/', name: 'KP Studio', inLanguage: ['hu', 'ro'], publisher: { '@id': u + '/#business' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faq[2].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ];
+  return data.map(x => `\n<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('');
+}
+
 const out = (rel, html) => { const f = join(root, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); console.log('wrote', rel); };
 for (const lang of ['hu', 'ro']) {
   const dir = lang === 'ro' ? 'ro/' : '';
-  out(dir + FILES.home[lang], page(lang, 'home', { title: T[lang].title, desc: T[lang].desc, body: home(lang) }));
+  out(dir + FILES.home[lang], page(lang, 'home', { title: T[lang].title, desc: T[lang].desc, body: home(lang), head: SITE.url ? structured(lang) : '' }));
   for (const key of ['terms', 'privacy', 'cookie']) {
     const doc = legal(lang, key, SITE, FILES);
     out(dir + FILES[key][lang], page(lang, key, {
@@ -322,3 +366,20 @@ for (const lang of ['hu', 'ro']) {
     }));
   }
 }
+
+// robots.txt, sitemap.xml (with language alternates) and a 404 page
+if (SITE.url) {
+  const loc = (l, k) => `${SITE.url}/${l === 'ro' ? 'ro/' : ''}${FILES[k][l] === 'index.html' ? '' : FILES[k][l]}`;
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = Object.keys(FILES).flatMap(k => ['hu', 'ro'].map(l => `  <url>
+    <loc>${loc(l, k)}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="${loc('hu', k)}"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="${loc('ro', k)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${loc('hu', k)}"/>
+    <priority>${k === 'home' ? '1.0' : '0.3'}</priority>
+  </url>`)).join('\n');
+  out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
+  out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+}
+out('404.html', `<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 – KP Studio</title><link rel="icon" href="/assets/icon/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body style="background:var(--ink);color:var(--paper);min-height:100vh;display:grid;place-items:center;text-align:center"><main class="wrap"><img src="/assets/logo/kp-studio-horizontal-light.svg" alt="KP Studio" width="742" height="100" style="height:28px;width:auto;margin:0 auto 40px"><h1 style="font-size:clamp(40px,8vw,84px)">404</h1><p style="color:var(--soft);margin:18px 0 32px">Ez az oldal nem található. · Pagina nu a fost găsită.</p><p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary" href="/">Főoldal</a><a class="btn ghost" href="/ro/">Pagina principală</a></p></main></body></html>\n`);
