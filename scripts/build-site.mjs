@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legal } from './legal-content.mjs';
+import { studio } from './studio.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -37,9 +38,9 @@ const T = {
     eyebrow: 'Digitális stúdió · Románia',
     h1: 'Weboldal, webshop, motion reklám és egyedi szoftver – <em>egy kézből.</em>',
     lead: 'Koncz Patrik vagyok. A KP Studio mögött egy ember áll: megtervezem, megépítem és élesítem, amire a vállalkozásodnak online szüksége van – magyarul és románul is.',
-    cta2: 'Munkáim', mockCta: 'Ajánlatkérés', mockToast: 'Ajánlatkérés elküldve', badge: 'Web · Shop · Motion · Apps',
+    cta2: 'Munkáim', fast: 'Szolgáltatástól függően <b>néhány nap vagy 1–2 hét alatt</b> megkapod, amire szükséged van.', mockCta: 'Ajánlatkérés', mockToast: 'Ajánlatkérés elküldve', badge: 'Web · Shop · Motion · Apps',
     marquee: ['Weboldalkészítés', 'Webshopkészítés', 'Motion design reklámvideók', 'Reklámképek', 'Egyedi céges szoftver'],
-    sHead: ['Szolgáltatások', 'Öt dolog, amiben segíteni tudok', 'Külön-külön is kérheted, de együtt működnek a legjobban: ugyanaz a kéz tervezi a weboldalt, a hirdetést és a mögötte futó rendszert.'],
+    sHead: ['Szolgáltatások', 'Öt dolog, amiben segíteni tudok', 'Külön-külön is kérheted, de együtt működnek a legjobban: ugyanaz a kéz tervezi a weboldalt, a hirdetést és a mögötte futó rendszert. Szolgáltatástól függően néhány nap vagy 1–2 hét alatt kész.'],
     services: [
       ['Web', 'Weboldalkészítés', 'Bemutatkozó és céges weboldalak, landing page-ek – gyorsak, telefonon is jól használhatók, keresőbarátok.', ['Céges oldal', 'Landing page', 'Többnyelvű', 'SEO alapok']],
       ['Shop', 'Webshopkészítés', 'Online áruházak fizetéssel, szállítással és készletkezeléssel – Shopify alapon vagy egyedi megoldással.', ['Shopify', 'Online fizetés', 'Futárintegráció', 'Többnyelvű']],
@@ -62,7 +63,7 @@ const T = {
     aHead: ['Egyedi szoftver', 'Program, ami úgy működik, ahogy a céged', 'Ha a táblázatok és a papírok már nem elegek, készítek egy saját belső alkalmazást: böngészőből és telefonról is elérhető, és csak azt tudja, amire szükségetek van.'],
     aList: ['Leltár- és készletkezelés', 'Ügyfél- és partnernyilvántartás', 'Munkalapok, feladatok', 'Ajánlat- és rendeléskezelés', 'Riportok, kimutatások', 'Felhasználói jogosultságok'],
     inv: { title: 'Raktár – készlet', add: '+ Új tétel', k: [['Cikkek', '248'], ['Készletérték', '84 200 lei'], ['Alacsony készlet', '3']], th: ['Cikk', 'Készlet', 'Szint', 'Állapot'], rows: [['Csavar M8 × 40', '1 240 db', 85, 'Rendben'], ['Tömítőgyűrű 22 mm', '36 db', 12, 'Rendelni kell'], ['Kábel 3 × 2,5', '410 m', 60, 'Rendben'], ['Szűrőbetét A4', '92 db', 44, 'Rendben']], cap: 'Illusztráció – példa egy leltárkezelő felületére' },
-    pHead: ['Folyamat', 'Négy lépés az ötlettől az élesítésig'],
+    pHead: ['Folyamat', 'Négy lépés az ötlettől az élesítésig', 'A legtöbb munka néhány nap vagy 1–2 hét alatt elkészül, szolgáltatástól függően. A pontos határidőt az ajánlatban rögzítem.'],
     steps: [['Egyeztetés', 'Megbeszéljük, mire van szükséged, kinek szól és mi a cél.'], ['Ajánlat és terv', 'Írásos ajánlatot kapsz árral, határidővel és a munka tartalmával.'], ['Készítés', 'Dolgozom, közben látod a haladást, és bármikor visszajelezhetsz.'], ['Átadás és támogatás', 'Élesítés, betanítás – és utána is elérsz, ha kérdés vagy módosítás van.']],
     qHead: ['Ajánlatkérés', 'Mondd el, mire van szükséged', 'Az ajánlatkérés ingyenes, és semmire nem kötelez. Írd le pár mondatban a tervedet, és visszajelzek.'],
     f: { name: 'Név', email: 'E-mail', phone: 'Telefon', company: 'Cég', service: 'Milyen szolgáltatás érdekel?', budget: 'Költségkeret (nem kötelező)', budgets: ['Még nem tudom', '1 000 lej alatt', '1 000 – 5 000 lej', '5 000 – 15 000 lej', '15 000 lej felett'], message: 'Miben segíthetek?', consent: ['Elolvastam és tudomásul vettem az ', 'adatkezelési tájékoztatót', '.'], send: 'Ajánlatkérés elküldése', subject: 'Ajánlatkérés', ok: 'Köszönöm! Megkaptam az üzeneted, hamarosan jelentkezem.', mail: 'Megnyílt a levelezőprogramod az előre kitöltött üzenettel – ott kattints a Küldés gombra.', err: 'Nem sikerült elküldeni. Kérlek, írj közvetlenül e-mailben.' },
@@ -75,9 +76,9 @@ const T = {
     eyebrow: 'Studio digital · România',
     h1: 'Site-uri, magazine online, reclame motion și software la comandă – <em>dintr-un singur loc.</em>',
     lead: 'Sunt Koncz Patrik. În spatele KP Studio este un singur om: proiectez, construiesc și lansez ce are nevoie afacerea ta în online – în română și în maghiară.',
-    cta2: 'Portofoliu', mockCta: 'Cere ofertă', mockToast: 'Cerere de ofertă trimisă', badge: 'Web · Shop · Motion · Apps',
+    cta2: 'Portofoliu', fast: 'În funcție de serviciu, primești ce ai nevoie <b>în câteva zile sau în 1–2 săptămâni</b>.', mockCta: 'Cere ofertă', mockToast: 'Cerere de ofertă trimisă', badge: 'Web · Shop · Motion · Apps',
     marquee: ['Creare site-uri web', 'Magazine online', 'Reclame video motion design', 'Imagini publicitare', 'Software la comandă'],
-    sHead: ['Servicii', 'Cinci lucruri cu care te pot ajuta', 'Le poți cere și separat, dar funcționează cel mai bine împreună: aceeași mână proiectează site-ul, reclama și sistemul din spate.'],
+    sHead: ['Servicii', 'Cinci lucruri cu care te pot ajuta', 'Le poți cere și separat, dar funcționează cel mai bine împreună: aceeași mână proiectează site-ul, reclama și sistemul din spate. În funcție de serviciu, gata în câteva zile sau în 1–2 săptămâni.'],
     services: [
       ['Web', 'Creare site-uri web', 'Site-uri de prezentare, site-uri de firmă și landing page-uri – rapide, ușor de folosit pe telefon, prietenoase cu motoarele de căutare.', ['Site de firmă', 'Landing page', 'Multilingv', 'SEO de bază']],
       ['Shop', 'Magazine online', 'Magazine online cu plată, livrare și gestiune de stoc – pe Shopify sau cu soluție personalizată.', ['Shopify', 'Plată online', 'Integrare curier', 'Multilingv']],
@@ -100,7 +101,7 @@ const T = {
     aHead: ['Software la comandă', 'Aplicații care lucrează ca firma ta', 'Când tabelele și hârtiile nu mai ajung, construiesc o aplicație internă proprie: accesibilă din browser și de pe telefon, cu exact funcțiile de care aveți nevoie.'],
     aList: ['Gestiune de stoc și inventar', 'Evidența clienților și partenerilor', 'Fișe de lucru, sarcini', 'Oferte și comenzi', 'Rapoarte și situații', 'Roluri și permisiuni'],
     inv: { title: 'Depozit – stoc', add: '+ Articol nou', k: [['Articole', '248'], ['Valoare stoc', '84 200 lei'], ['Stoc redus', '3']], th: ['Articol', 'Stoc', 'Nivel', 'Stare'], rows: [['Șurub M8 × 40', '1 240 buc', 85, 'În regulă'], ['Garnitură 22 mm', '36 buc', 12, 'De comandat'], ['Cablu 3 × 2,5', '410 m', 60, 'În regulă'], ['Filtru A4', '92 buc', 44, 'În regulă']], cap: 'Ilustrație – exemplu de interfață pentru gestiune de stoc' },
-    pHead: ['Proces', 'Patru pași de la idee la lansare'],
+    pHead: ['Proces', 'Patru pași de la idee la lansare', 'Majoritatea lucrărilor sunt gata în câteva zile sau în 1–2 săptămâni, în funcție de serviciu. Termenul exact îl trec în ofertă.'],
     steps: [['Discuție', 'Stabilim ce ai nevoie, cui te adresezi și care este scopul.'], ['Ofertă și plan', 'Primești o ofertă scrisă cu preț, termen și conținutul lucrării.'], ['Realizare', 'Lucrez, iar tu vezi progresul și poți da feedback oricând.'], ['Lansare și suport', 'Lansare, instruire – și rămân disponibil pentru întrebări sau modificări.']],
     qHead: ['Cere ofertă', 'Spune-mi de ce ai nevoie', 'Cererea de ofertă este gratuită și nu te obligă la nimic. Descrie pe scurt proiectul și revin cu un răspuns.'],
     f: { name: 'Nume', email: 'E-mail', phone: 'Telefon', company: 'Firmă', service: 'Ce serviciu te interesează?', budget: 'Buget (opțional)', budgets: ['Încă nu știu', 'Sub 1 000 lei', '1 000 – 5 000 lei', '5 000 – 15 000 lei', 'Peste 15 000 lei'], message: 'Cu ce te pot ajuta?', consent: ['Am citit și am luat la cunoștință ', 'Politica de confidențialitate', '.'], send: 'Trimite cererea', subject: 'Cerere de ofertă', ok: 'Mulțumesc! Am primit mesajul și revin în curând.', mail: 'S-a deschis aplicația ta de e-mail cu mesajul precompletat – apasă Trimite acolo.', err: 'Trimiterea nu a reușit. Te rog scrie-mi direct pe e-mail.' },
@@ -161,6 +162,7 @@ function home(lang) {
       <h1>${t.h1}</h1>
       <p class="lead">${t.lead}</p>
       <div class="cta-row"><a class="btn primary" href="#quote">${t.cta}<i class="tri"></i></a><a class="btn ghost" href="#work">${t.cta2}</a></div>
+      <p class="fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>${t.fast}</span></p>
     </div>
     <div class="hv">
       <div class="player" data-player style="--dur:9s"><div class="stage" aria-hidden="true"><i class="clock"></i>
@@ -181,9 +183,7 @@ function home(lang) {
 
 <section id="services"><div class="wrap">
   ${head(t.sHead)}
-  <div class="services">${t.services.map(([, name, text, chips], i) => `
-    <article class="svc reveal"><div class="ic">${ICONS[i]}</div><h3>${name}</h3><div><p>${text}</p><p class="incl">${chips.join(' · ')}</p></div></article>`).join('')}
-  </div>
+  ${studio(lang, t, d)}
 </div></section>
 
 <section id="motion" class="s-ink"><div class="wrap">

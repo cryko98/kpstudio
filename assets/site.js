@@ -35,6 +35,24 @@
     });
   });
 
+  // services showcase: tabs switch the live demo; the active tab's progress bar drives auto-advance
+  document.querySelectorAll('[data-studio]').forEach(st => {
+    const tabs = [...st.querySelectorAll('.tab')], panels = [...st.querySelectorAll('.st-panel')];
+    let hover = false, visible = false;
+    const sync = () => { st.classList.toggle('paused', !visible); st.classList.toggle('hold', hover); };
+    const show = i => {
+      tabs.forEach((tb, k) => { tb.classList.toggle('on', k === i); tb.setAttribute('aria-selected', k === i); });
+      panels.forEach((p, k) => { p.classList.remove('on', 'run'); if (k === i) { void p.offsetWidth; p.classList.add('on'); if (!reduce) p.classList.add('run'); } });
+    };
+    tabs.forEach((tb, i) => {
+      tb.addEventListener('click', () => show(i));
+      tb.querySelector('.prog').addEventListener('animationend', () => show((i + 1) % tabs.length));
+    });
+    st.addEventListener('mouseenter', () => { hover = true; sync(); });
+    st.addEventListener('mouseleave', () => { hover = false; sync(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !st.dataset.started) { st.dataset.started = 1; st.classList.add('live'); show(0); } sync(); }, { threshold: .3 }).observe(st);
+  });
+
   // quote form: posts to data-endpoint when one is configured, otherwise opens the visitor's mail app
   const form = document.querySelector('form[data-quote]');
   if (form) {
