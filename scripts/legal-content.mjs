@@ -12,7 +12,7 @@ export function legal(lang, key, S, FILES) {
 <p class="note">A weboldal román és magyar nyelven érhető el. Eltérés esetén a román nyelvű változat az irányadó.</p>
 <h2>1. Az üzemeltető adatai</h2>${id}
 <h2>2. A weboldal célja</h2>
-<p>A weboldal a KP Studio szolgáltatásait mutatja be: weboldalkészítés, webshopkészítés, motion design reklámvideók, reklámképek és egyedi céges szoftverek készítése. A weboldalon található információk tájékoztató jellegűek, és nem minősülnek kötelező érvényű ajánlatnak.</p>
+<p>A weboldal a KP Studio szolgáltatásait mutatja be: weboldalkészítés, webshopkészítés, keresőoptimalizálás (SEO), meglévő weboldalak és webshopok korszerűsítése, motion design reklámvideók, reklámképek és egyedi céges szoftverek készítése. A weboldalon található információk tájékoztató jellegűek, és nem minősülnek kötelező érvényű ajánlatnak.</p>
 <h2>3. Ajánlatkérés és szerződéskötés</h2>
 <p>Az ajánlatkérés ingyenes, és sem az érdeklődő, sem a szolgáltató számára nem keletkeztet szerződéses kötelezettséget. A weboldalon keresztül nem lehet közvetlenül megrendelni vagy fizetni. Szerződés kizárólag a felek által elfogadott írásos árajánlat vagy külön szerződés alapján jön létre, amely tartalmazza a munka tartalmát, az árat, a határidőt és a fizetési feltételeket.</p>
 <h2>4. Szellemi tulajdon</h2>
@@ -98,7 +98,7 @@ export function legal(lang, key, S, FILES) {
 <p class="note">Site-ul este disponibil în limbile română și maghiară. În caz de neconcordanță, prevalează versiunea în limba română.</p>
 <h2>1. Datele de identificare ale prestatorului</h2>${id}
 <h2>2. Scopul site-ului</h2>
-<p>Site-ul prezintă serviciile KP Studio: creare site-uri web, magazine online, reclame video motion design, imagini publicitare și software la comandă pentru firme. Informațiile de pe site au caracter informativ și nu constituie o ofertă fermă.</p>
+<p>Site-ul prezintă serviciile KP Studio: creare site-uri web, magazine online, optimizare SEO, modernizarea site-urilor și a magazinelor online existente, reclame video motion design, imagini publicitare și software la comandă pentru firme. Informațiile de pe site au caracter informativ și nu constituie o ofertă fermă.</p>
 <h2>3. Cererea de ofertă și încheierea contractului</h2>
 <p>Cererea de ofertă este gratuită și nu creează obligații contractuale nici pentru solicitant, nici pentru prestator. Prin intermediul site-ului nu se pot plasa comenzi și nu se pot efectua plăți. Contractul se încheie exclusiv în baza unei oferte scrise acceptate de părți sau a unui contract separat, care cuprinde conținutul lucrării, prețul, termenul și condițiile de plată.</p>
 <h2>4. Proprietate intelectuală</h2>

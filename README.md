@@ -45,9 +45,11 @@ A képes arculati kézikönyv a [`brand-guide.html`](brand-guide.html). A koráb
 |---|--------|--------|
 | 01 · Web | Weboldalkészítés | Creare site-uri web |
 | 02 · Shop | Webshopkészítés | Magazine online |
-| 03 · Motion | Motion design reklámvideók | Reclame video motion design |
-| 04 · Visual | Reklámképek | Imagini publicitare |
-| 05 · Apps | Egyedi szoftver (leltárkezelő, nyilvántartó, belső céges appok) | Software la comandă |
+| 03 · SEO | SEO optimalizálás meglévő weboldalhoz, webshophoz | Optimizare SEO |
+| 04 · Refresh | Webshop- és weboldal-korszerűsítés | Modernizare magazin online și site |
+| 05 · Motion | Motion design reklámvideók | Reclame video motion design |
+| 06 · Visual | Reklámképek | Imagini publicitare |
+| 07 · Apps | Egyedi szoftver (leltárkezelő, nyilvántartó, belső céges appok) | Software la comandă |
 
 ## A logó
 

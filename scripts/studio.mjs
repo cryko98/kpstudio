@@ -1,7 +1,7 @@
 // Interactive services showcase: five tabs on the left, a live animated demo for each on the right.
 const L = {
-  hu: { cart: 'Kosárba', order: 'Rendelés leadva', k: ['Rendelések', 'Bevétel', 'Feladatok'], tasks: ['Számla kiállítva', 'Készlet frissítve', 'Ajánlat elküldve'], tl: ['Logó', 'Szöveg', 'Háttér'], hint: 'Válassz egy szolgáltatást – a bemutató élőben mutatja, miről van szó.' },
-  ro: { cart: 'În coș', order: 'Comandă plasată', k: ['Comenzi', 'Venituri', 'Sarcini'], tasks: ['Factură emisă', 'Stoc actualizat', 'Ofertă trimisă'], tl: ['Logo', 'Text', 'Fundal'], hint: 'Alege un serviciu – demonstrația îți arată live despre ce este vorba.' },
+  hu: { cart: 'Kosárba', order: 'Rendelés leadva', k: ['Rendelések', 'Bevétel', 'Feladatok'], tasks: ['Számla kiállítva', 'Készlet frissítve', 'Ajánlat elküldve'], tl: ['Logó', 'Szöveg', 'Háttér'], q: 'amit az ügyfeled keres', mine: 'A te oldalad', vis: 'Látogatók', before: 'Előtte', after: 'Utána', hint: 'Válassz egy szolgáltatást – a bemutató élőben mutatja, miről van szó.' },
+  ro: { cart: 'În coș', order: 'Comandă plasată', k: ['Comenzi', 'Venituri', 'Sarcini'], tasks: ['Factură emisă', 'Stoc actualizat', 'Ofertă trimisă'], tl: ['Logo', 'Text', 'Fundal'], q: 'ce caută clientul tău', mine: 'Site-ul tău', vis: 'Vizitatori', before: 'Înainte', after: 'După', hint: 'Alege un serviciu – demonstrația îți arată live despre ce este vorba.' },
 };
 
 export function studio(lang, t, d) {
@@ -22,6 +22,17 @@ export function studio(lang, t, d) {
       <div class="shead"><div class="sk h" style="width:18cqw"></div><div class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 8h15l-1.2 12H5.7L4.5 8z"/><path d="M9 11V6.5a3 3 0 0 1 6 0V11"/></svg><b ${d('pop', 3)}>1</b></div></div>
       <div class="prods">${[['#2ED3B7', '50%', '89'], ['#FF7A59', '22%', '129'], ['#FFD84A', '50% 50% 0 0', '59']].map(([c, r, p], i) => `<div class="prod" ${d('fade', (.2 + i * .15).toFixed(2))}><div class="pimg"><i style="background:${c};border-radius:${r}"></i></div><div class="sk w70"></div><div class="prow"><b>${p} lei</b><span class="pbtn">${s.cart}${i === 1 ? `<em ${d('fade', 2.8)}>✓</em>` : ''}</span></div></div>`).join('')}</div>
       ${cur}<div class="stoast" ${d('pop', 4)}>${s.order}</div>
+    </div>`,
+    // SEO – the client's page climbs the result list
+    `<div class="p-seo">
+      <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>${s.q}</span></div>
+      <div class="serp"><div class="res mine" data-a="seoup" style="--d:1.6s"><em ${d('pop', 2.9)}>1.</em><b>${s.mine}</b><i class="sk w70"></i></div>${[0, 1, 2].map(() => `<div class="res" data-a="seodn" style="--d:1.6s"><i class="sk w50"></i><i class="sk w90"></i></div>`).join('')}</div>
+      <div class="trend" ${d('fade', .3)}><small>${s.vis}</small><svg viewBox="0 0 100 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" stroke-dasharray="1" d="M3,40 L20,36 L38,37 L56,25 L74,18 L97,4" ${d('draw', 2.6)}/></svg></div>
+    </div>`,
+    // modernisation – the old shop is wiped over by the renewed one
+    `<div class="p-mod">
+      <div class="old"><div class="obar"><i></i><i></i><i></i><i></i></div><div class="otxt">${'<i></i>'.repeat(8)}</div><div class="oimgs"><i></i><i></i><i></i><i></i></div><div class="otxt">${'<i></i>'.repeat(6)}</div><span class="tag">${s.before}</span></div>
+      <div class="new" data-a="reveal" style="--d:1.4s"><div class="nbar"><b></b><i></i><i></i><em></em></div><div class="nhero"><div><div class="sk h w90"></div><div class="sk h w70"></div><div class="sk w90"></div><div class="wbtn"></div></div><div class="wimg"></div></div><div class="ncards"><i></i><i></i><i></i></div><span class="tag">${s.after}</span></div><i class="split"></i>
     </div>`,
     // 3 – motion: preview + timeline with a moving playhead
     `<div class="p-motion">
