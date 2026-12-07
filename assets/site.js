@@ -40,17 +40,24 @@
     const tabs = [...st.querySelectorAll('.tab')], panels = [...st.querySelectorAll('.st-panel')];
     let hover = false, visible = false;
     const sync = () => { st.classList.toggle('paused', !visible); st.classList.toggle('hold', hover); };
+    const wrap = st.querySelector('.st-wrap'), list = st.querySelector('.tabs'), narrow = matchMedia('(max-width: 980px)');
+    let current = 0;
+    // on narrow screens the demo lives inside the list, directly under the open service
+    const place = () => { if (narrow.matches) tabs[current].after(wrap); else st.append(wrap); };
+    narrow.addEventListener('change', place);
     const show = i => {
+      current = i; place();
       tabs.forEach((tb, k) => { tb.classList.toggle('on', k === i); tb.setAttribute('aria-selected', k === i); });
       panels.forEach((p, k) => { p.classList.remove('on', 'run'); if (k === i) { void p.offsetWidth; p.classList.add('on'); if (!reduce) p.classList.add('run'); } });
     };
     tabs.forEach((tb, i) => {
-      tb.addEventListener('click', () => show(i));
+      tb.addEventListener('click', () => { show(i); if (narrow.matches) setTimeout(() => tb.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }), 480); });
       tb.querySelector('.prog').addEventListener('animationend', () => show((i + 1) % tabs.length));
     });
     st.addEventListener('mouseenter', () => { hover = true; sync(); });
     st.addEventListener('mouseleave', () => { hover = false; sync(); });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !st.dataset.started) { st.dataset.started = 1; st.classList.add('live'); show(0); } sync(); }, { threshold: .3 }).observe(st);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !st.dataset.started) { st.dataset.started = 1; st.classList.add('live'); show(0); } sync(); }, { threshold: .15 }).observe(st);
+    place();
   });
 
   // quote form: posts to data-endpoint when one is configured, otherwise opens the visitor's mail app
