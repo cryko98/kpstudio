@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const C = {
-  ink: '#101114',
-  paper: '#F4F1EA',
-  signal: '#FF4A1C',
+  ink: '#0C2226',
+  paper: '#EFF5F2',
+  signal: '#2ED3B7', // türkiz – sötét háttéren
+  deep: '#0B8A7C',   // türkiz – világos háttéren
   white: '#FFFFFF',
 };
 
@@ -105,7 +106,7 @@ const out = (rel, content) => {
 };
 
 const variants = [
-  ['', C.ink, C.signal],            // full colour, for light backgrounds
+  ['', C.ink, C.deep],            // full colour, for light backgrounds
   ['-light', C.paper, C.signal],    // full colour, for dark backgrounds
   ['-mono-ink', C.ink, null],       // one colour, dark
   ['-mono-white', C.white, null],   // one colour, white
@@ -120,6 +121,6 @@ out('assets/icon/app-icon.svg', appIcon(512, 112, C.ink, C.paper, C.signal, 300)
 out('assets/icon/app-icon-signal.svg', appIcon(512, 112, C.signal, C.ink, C.paper, 300));
 out('assets/icon/favicon.svg', appIcon(64, 14, C.ink, C.paper, C.signal, 44));
 out('assets/social/avatar.svg', appIcon(1024, 0, C.ink, C.paper, C.signal, 560));
-out('assets/social/avatar-paper.svg', appIcon(1024, 0, C.paper, C.ink, C.signal, 560));
+out('assets/social/avatar-paper.svg', appIcon(1024, 0, C.paper, C.ink, C.deep, 560));
 out('assets/social/og-cover.svg', ogCover());
 for (const [name, body] of Object.entries(icons)) out(`assets/icons/${name}.svg`, icon(body));

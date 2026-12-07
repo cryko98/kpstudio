@@ -1,4 +1,4 @@
-# KP Studio – brand
+# KP Studio
 
 ![KP Studio](assets/png/og-cover-1200x630.png)
 
@@ -6,9 +6,41 @@ A **KP Studio** arculata: logó, színek, tipográfia, hangnem és minden letöl
 
 **Kód + kreatív.** · Cod + creativ. · Code + creative.
 
-A teljes, képes arculati kézikönyv az [`index.html`](index.html) – nyisd meg böngészőben, vagy kapcsold be a GitHub Pages-t a repón (Settings → Pages → Branch: `main`, mappa: `/root`), és online is elérhető lesz.
+## Weboldal
 
-**Logóváltozatok:** a [`variants.html`](variants.html) oldalon öt logóirány és hét színvilág hasonlítható össze, a színek kattintással válthatók. A kiválasztott Ablak irány hat modern változata az [`ablak.html`](ablak.html) oldalon van.
+A repó gyökerében a KP Studio weboldala van: magyarul az [](index.html), románul a [](ro/index.html). Statikus oldal, nincs szükség szerverre – GitHub Pages-en, Vercelen vagy bármilyen tárhelyen futtatható.
+
+| Fájl | Mi ez |
+|------|-------|
+|  | A főoldal szövegei (HU + RO) és a cégadatok – **itt kell szerkeszteni** |
+|  | A jogi oldalak szövege (HU + RO) |
+| ,  | Megjelenés, animációk, űrlap |
+|  | A referenciák képernyőképei |
+
+Szerkesztés után: wrote index.html
+wrote feltetelek.html
+wrote adatkezeles.html
+wrote cookie.html
+wrote ro/index.html
+wrote ro/termeni.html
+wrote ro/confidentialitate.html
+wrote ro/cookie.html – ez írja újra a HTML fájlokat.
+
+### Élesítés előtt kitöltendő
+
+A  elején lévő  blokkban:
+
+-  – most helykitöltő (); az ajánlatkérő űrlap erre a címre küld
+- , , ,  – a PFA bejegyzése után
+-  – a tárhelyszolgáltató neve (az adatkezelési tájékoztatóba kerül)
+-  – a végleges domain (ettől kerülnek be a canonical / hreflang / megosztási kép címkék)
+-  – ha üres, az űrlap a látogató levelezőprogramját nyitja meg; ha megadsz egy űrlapfogadó címet, oda küldi az adatokat
+
+A jogi oldalak (felhasználási feltételek, adatkezelési tájékoztató, cookie szabályzat) gondosan megírt sablonok, de nem helyettesítik a jogi ellenőrzést – élesítés előtt nézesd át ügyvéddel vagy a könyvelőddel.
+
+## Arculat
+
+A képes arculati kézikönyv a [](brand-guide.html). A korábbi logóváltozatok: [](variants.html), [](ablak.html).
 
 ## Mit csinál a KP Studio
 
@@ -39,15 +71,15 @@ Utótagok: nincs utótag = világos háttérre · `-light` = sötét háttérre 
 
 | Név | HEX | Szerep |
 |-----|-----|--------|
-| Ink | `#101114` | Szöveg, sötét háttér, a logó betűi |
-| Paper | `#F4F1EA` | Alap világos háttér |
-| Signal | `#FF4A1C` | Kiemelés: a play jel, elsődleges gomb |
-| Signal Deep | `#C2330B` | Narancs szöveg világos háttéren |
-| Graphite | `#2A2C31` | Kártyák sötét háttéren |
-| Stone | `#6F6C66` | Másodlagos szöveg |
-| Mist | `#E4E0D6` | Vonalak, elválasztók |
+| Ink | `#0C2226` | Szöveg, sötét háttér, a logó betűi |
+| Paper | `#EFF5F2` | Alap világos háttér |
+| Signal | `#2ED3B7` | Kiemelés: a play jel, elsődleges gomb |
+| Signal Deep | `#08695F` | Türkiz szöveg világos háttéren |
+| Graphite | `#123036` | Kártyák sötét háttéren |
+| Stone | `#4F6462` | Másodlagos szöveg |
+| Mist | `#D5E0DB` | Vonalak, elválasztók |
 
-Arány: kb. 60% Paper, 30% Ink, 10% Signal. Narancs gombon mindig sötét (Ink) felirat legyen.
+Arány: kb. 60% Paper, 30% Ink, 10% Signal. Türkiz gombon mindig sötét (Ink) felirat legyen.
 
 ## Betűtípusok
 

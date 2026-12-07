@@ -1,14 +1,14 @@
 /* KP Studio – design tokens. Import this file in every KP Studio web project. */
 :root {
   /* Colour */
-  --kp-ink: #101114;          /* elsődleges sötét: szöveg, sötét háttér */
-  --kp-graphite: #2A2C31;     /* sötét felületek, kártyák ink háttéren */
-  --kp-stone: #6F6C66;        /* másodlagos szöveg világos háttéren */
-  --kp-mist: #E4E0D6;         /* vonalak, elválasztók, halvány felületek */
-  --kp-paper: #F4F1EA;        /* elsődleges világos háttér */
+  --kp-ink: #0C2226;          /* elsődleges sötét: szöveg, sötét háttér */
+  --kp-graphite: #123036;     /* sötét felületek, kártyák ink háttéren */
+  --kp-stone: #4F6462;        /* másodlagos szöveg világos háttéren */
+  --kp-mist: #D5E0DB;         /* vonalak, elválasztók, halvány felületek */
+  --kp-paper: #EFF5F2;        /* elsődleges világos háttér */
   --kp-white: #FFFFFF;
-  --kp-signal: #FF4A1C;       /* kiemelő szín: gombok, a logó play jele */
-  --kp-signal-deep: #C2330B;  /* kiemelő szín SZÖVEGKÉNT világos háttéren (AA kontraszt) */
+  --kp-signal: #2ED3B7;       /* kiemelő szín: gombok, a logó play jele */
+  --kp-signal-deep: #08695F;  /* kiemelő szín SZÖVEGKÉNT világos háttéren (AA kontraszt) */
 
   /* Typography */
   --kp-font-display: 'Bricolage Grotesque', 'Arial Narrow', Arial, sans-serif;
