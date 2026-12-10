@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legal } from './legal-content.mjs';
-import { studio } from './studio.mjs';
+import { heroMock, studio } from './studio.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -184,20 +184,7 @@ function home(lang) {
       <div class="cta-row"><a class="btn primary" href="#quote">${t.cta}<i class="tri"></i></a><a class="btn ghost" href="#work">${t.cta2}</a></div>
       <p class="fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>${t.fast}</span></p>
     </div>
-    <div class="hv">
-      <div class="player" data-player style="--dur:9s"><div class="stage" aria-hidden="true"><i class="clock"></i>
-        <div data-a="out" style="position:absolute;inset:0;--d:8.5s">
-          <div class="bw-bar"><i></i><i></i><i></i><b>kpstudio.ro</b></div>
-          <div class="bw-body">
-            <div class="bw-col"><div class="sk h w90" ${d('grow', .3)}></div><div class="sk h w70" ${d('grow', .45)}></div><div class="sk w90" ${d('grow', .75)}></div><div class="sk w50" ${d('grow', .85)}></div><div class="bw-btn" ${d('pop', 1.3)}>${t.mockCta}</div></div>
-            <div class="bw-img" ${d('pop', .9)}><span></span></div>
-            <div class="bw-cards">${[1.6, 1.75, 1.9].map(x => `<div ${d('fade', x)}><i class="sk w70"></i><i class="sk w50"></i></div>`).join('')}</div>
-          </div>
-          ${PTR}
-          <div class="bw-toast" ${d('pop', 4.7)}>${t.mockToast}</div>
-        </div>
-      </div></div>
-    </div>
+    ${heroMock(lang, t, d)}
   </div>
 </section>
 
