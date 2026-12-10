@@ -184,13 +184,13 @@ function home(lang) {
       <div class="cta-row"><a class="btn primary" href="#quote">${t.cta}<i class="tri"></i></a><a class="btn ghost" href="#work">${t.cta2}</a></div>
       <p class="fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>${t.fast}</span></p>
     </div>
-    ${heroMock(lang, t, d)}
+    ${heroMock(lang, t, d, base)}
   </div>
 </section>
 
 <section id="services"><div class="wrap">
   ${head(t.sHead)}
-  ${studio(lang, t, d)}
+  ${studio(lang, t, d, base)}
 </div></section>
 
 <section id="motion" class="s-ink"><div class="wrap">

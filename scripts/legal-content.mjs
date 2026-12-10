@@ -18,7 +18,7 @@ export function legal(lang, key, S, FILES) {
 <h2>4. Szellemi tulajdon</h2>
 <p>A weboldal tartalma – a szövegek, a grafikai elemek, a KP Studio logó, az animációk és a forráskód – a szolgáltató szellemi tulajdona, és a szerzői jogról szóló 8/1996. sz. román törvény védelme alatt áll. Előzetes írásos engedély nélkül nem másolható, nem terjeszthető és nem használható fel kereskedelmi célra.</p>
 <p>A referenciák között bemutatott weboldalak nevei, logói és védjegyei a jogos tulajdonosaikat illetik; bemutatásuk kizárólag a szolgáltató munkáinak szemléltetését szolgálja.</p>
-<p>A bemutató animációkban szereplő márkák (Zestra, Pulz, Nordvik) kitaláltak. Bármilyen egyezés létező vállalkozással vagy termékkel a véletlen műve.</p>
+<p>A bemutatókban szereplő márkák (Zestra, Pulz, Nordvik, Tecton, Bruma, Verde) kitaláltak, a hozzájuk tartozó képek mesterséges intelligenciával készült illusztrációk. Bármilyen egyezés létező vállalkozással vagy termékkel a véletlen műve.</p>
 <h2>5. Felelősség</h2>
 <p>A szolgáltató mindent megtesz azért, hogy a weboldalon közölt információk pontosak és naprakészek legyenek, de nem vállal felelősséget az esetleges elírásokért, a weboldal átmeneti elérhetetlenségéért, illetve a weboldal használatából eredő közvetett károkért. A weboldalról elérhető külső weboldalak tartalmáért és adatkezeléséért azok üzemeltetői felelnek.</p>
 <h2>6. Személyes adatok</h2>
@@ -104,7 +104,7 @@ export function legal(lang, key, S, FILES) {
 <h2>4. Proprietate intelectuală</h2>
 <p>Conținutul site-ului – textele, elementele grafice, logoul KP Studio, animațiile și codul sursă – este proprietatea intelectuală a prestatorului și este protejat de Legea nr. 8/1996 privind dreptul de autor și drepturile conexe. Nu poate fi copiat, distribuit sau folosit în scop comercial fără acordul scris prealabil.</p>
 <p>Denumirile, logourile și mărcile site-urilor prezentate în portofoliu aparțin titularilor lor de drept; prezentarea lor are exclusiv scopul de a ilustra lucrările prestatorului.</p>
-<p>Brandurile din animațiile demonstrative (Zestra, Pulz, Nordvik) sunt fictive. Orice asemănare cu o firmă sau un produs existent este întâmplătoare.</p>
+<p>Brandurile din demonstrații (Zestra, Pulz, Nordvik, Tecton, Bruma, Verde) sunt fictive, iar imaginile aferente sunt ilustrații generate cu inteligență artificială. Orice asemănare cu o firmă sau un produs existent este întâmplătoare.</p>
 <h2>5. Răspundere</h2>
 <p>Prestatorul depune toate eforturile pentru ca informațiile de pe site să fie corecte și actualizate, dar nu răspunde pentru eventuale erori, pentru indisponibilitatea temporară a site-ului sau pentru daune indirecte rezultate din utilizarea site-ului. Pentru conținutul și prelucrările de date ale site-urilor externe accesibile de pe acest site răspund operatorii acestora.</p>
 <h2>6. Date cu caracter personal</h2>

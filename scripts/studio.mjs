@@ -25,16 +25,9 @@ const L = {
   },
 };
 
-// ── illustrations ──────────────────────────────────────────────────────────
-const HOUSE = `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="tc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F2"/><stop offset="1" stop-color="#FBE9D4"/></linearGradient></defs><rect width="200" height="150" fill="url(#tc-sky)"/><circle cx="162" cy="32" r="15" fill="#FFD27A"/><path d="M0 116Q60 98 120 112T200 106V150H0Z" fill="#9CC28B"/><rect x="52" y="68" width="92" height="58" fill="#FFF8EE"/><polygon points="40,70 98,28 156,70" fill="#C8492A"/><rect x="118" y="36" width="12" height="22" fill="#8F3A24"/><rect x="88" y="92" width="20" height="34" rx="2" fill="#2F4858"/><g fill="#9FD0E6" stroke="#fff" stroke-width="2"><rect x="62" y="82" width="18" height="18"/><rect x="118" y="82" width="18" height="18"/></g><rect x="22" y="106" width="4" height="20" fill="#6B4A32"/><circle cx="24" cy="98" r="16" fill="#5E9A62"/><rect x="176" y="108" width="4" height="14" fill="#6B4A32"/><circle cx="178" cy="100" r="12" fill="#6FAE72"/></svg>`;
-const COFFEE = `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#E7D3BC"/><circle cx="96" cy="64" r="52" fill="#DCC1A3"/><rect x="40" y="20" width="52" height="82" rx="5" fill="#3B2A20"/><rect x="40" y="20" width="52" height="12" rx="5" fill="#57402F"/><rect x="48" y="48" width="36" height="30" rx="2" fill="#F6EFE6"/><text x="66" y="62" text-anchor="middle" font-family="Bricolage Grotesque,Arial" font-weight="800" font-size="8" fill="#3B2A20">BRUMA</text><rect x="54" y="67" width="24" height="2" fill="#C8763A"/><path d="M100 78h34v10a17 17 0 0 1-34 0z" fill="#FFF8EE"/><path d="M134 80h5a6 6 0 0 1 0 12h-6" fill="none" stroke="#FFF8EE" stroke-width="3.5"/><ellipse cx="117" cy="78" rx="17" ry="4" fill="#4B3426"/><path d="M110 68q-4-6 0-12M120 68q-4-6 0-12" fill="none" stroke="#FFF8EE" stroke-width="2" stroke-linecap="round" opacity=".8"/><g fill="#57402F"><ellipse cx="24" cy="100" rx="6" ry="4" transform="rotate(-30 24 100)"/><ellipse cx="146" cy="24" rx="6" ry="4" transform="rotate(25 146 24)"/><ellipse cx="132" cy="110" rx="5" ry="3.4" transform="rotate(-15 132 110)"/></g></svg>`;
-const POT = `<polygon points="36,64 64,64 60,90 40,90" fill="#C8763A"/><rect x="33" y="60" width="34" height="7" rx="2" fill="#B5652E"/>`;
-const PLANTS = [
-  [`#E3EEDD`, `<g fill="#2F6B45"><ellipse cx="50" cy="36" rx="13" ry="22" transform="rotate(-34 50 62)"/><ellipse cx="50" cy="36" rx="13" ry="22" transform="rotate(34 50 62)"/></g><ellipse cx="50" cy="34" rx="13" ry="23" fill="#3F8A58"/><path d="M50 14v46" stroke="#2F6B45" stroke-width="1.6"/>`],
-  [`#F1E8DC`, `<path d="M50 62V18" stroke="#6B4A32" stroke-width="2.4"/><g fill="#3F8A58"><ellipse cx="40" cy="24" rx="9" ry="6" transform="rotate(-25 40 24)"/><ellipse cx="60" cy="30" rx="9" ry="6" transform="rotate(25 60 30)"/><ellipse cx="39" cy="40" rx="10" ry="6.5" transform="rotate(-20 39 40)"/><ellipse cx="61" cy="46" rx="10" ry="6.5" transform="rotate(20 61 46)"/><ellipse cx="50" cy="15" rx="7" ry="9"/></g>`],
-  [`#E6ECE9`, `<g fill="#4E9A6A">${[-44, -22, 0, 22, 44].map(a => `<polygon points="45,64 50,${a ? 22 : 12} 55,64" transform="rotate(${a} 50 64)"/>`).join('')}</g>`],
-].map(([bg, body]) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="${bg}"/>${body}${POT}</svg>`);
-const CAN = `<svg viewBox="0 0 60 110"><rect x="4" y="5" width="52" height="100" rx="10" fill="#FFF7DC"/><rect x="4" y="5" width="52" height="11" rx="5.5" fill="#C9D3CF"/><rect x="4" y="95" width="52" height="10" rx="5" fill="#C9D3CF"/><circle cx="30" cy="48" r="15" fill="#FFE98A" stroke="#F6C21C" stroke-width="2.5"/><g stroke="#F6C21C" stroke-width="1.3">${[0, 45, 90, 135].map(a => `<path d="M30,35V61" transform="rotate(${a} 30 48)"/>`).join('')}</g><text x="30" y="80" text-anchor="middle" font-family="Bricolage Grotesque,Arial" font-weight="800" font-size="9.5" fill="#0F3D2E">ZESTRA</text></svg>`;
+// ── generated photographs (assets/gen, made by scripts/generate-images.mjs) ──
+let BASE = '';
+const pic = name => `<img src="${BASE}assets/gen/${name}.webp" alt="" loading="lazy" decoding="async">`;
 const CUR = cls => `<svg class="${cls}" viewBox="0 0 40 54"><polygon points="3,3 3,47 15,36 34,36" fill="#0C2226" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const ICO = [
   'M3 12 12 4l9 8M6 10v9h12v-9',
@@ -46,9 +39,11 @@ const GLASS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const LEAF = `<svg viewBox="0 0 24 24"><path d="M4 20C4 9 10 4 20 4c0 10-5 16-16 16z" fill="#7BB661"/><path d="M4 20 14 10" stroke="#23422F" stroke-width="1.6"/></svg>`;
 
 // ── hero: a renovation company's website, the visitor sends a quote request ──
-export function heroMock(lang, t, d) {
+export function heroMock(lang, t, d, base = '') {
+  BASE = base;
   const s = L[lang].tec;
   return `<div class="hv">
+      <div class="hero-art"><img src="${base}assets/gen/hero.webp" alt="" width="1500" height="1135" fetchpriority="high"></div>
       <div class="player" data-player style="--dur:9s"><div class="stage" aria-hidden="true"><i class="clock"></i>
         <div data-a="out" style="position:absolute;inset:0;--d:8.5s">
           <div class="bw-bar"><i></i><i></i><i></i><b>${s.tab}</b></div>
@@ -56,7 +51,7 @@ export function heroMock(lang, t, d) {
             <div class="tc-nav" ${d('fade', .2)}><b>TECTON</b>${s.nav.map(n => `<span>${n}</span>`).join('')}<span class="out">${s.contact}</span></div>
             <div class="tc-hero">
               <div><div class="tc-h" ${d('fade', .45)}>${s.h}</div><p ${d('fade', .7)}>${s.p}</p><div class="tc-cta"><span class="tc-btn" ${d('pop', 1.1)}>${t.mockCta}</span><span ${d('fade', 1.3)}>${s.link} →</span></div></div>
-              <div class="tc-img" ${d('fade', .8)}>${HOUSE}</div>
+              <div class="tc-img" ${d('fade', .8)}>${pic('tecton')}</div>
             </div>
             <div class="tc-cards">${s.cards.map(([a, b], i) => `<div ${d('fade', (1.5 + i * .15).toFixed(2))}><i>${ICO[i]}</i><b>${a}</b><small>${b}</small></div>`).join('')}</div>
           </div>
@@ -68,26 +63,27 @@ export function heroMock(lang, t, d) {
 }
 
 // ── services showcase ──────────────────────────────────────────────────────
-export function studio(lang, t, d) {
+export function studio(lang, t, d, base = '') {
+  BASE = base;
   const s = L[lang];
   const verdeNav = `<div class="vd-nav"><b>${LEAF}verde</b>${s.ver.nav.map(n => `<span>${n}</span>`).join('')}`;
-  const ad = (cls, delay, size) => `<figure class="ad ${cls}" ${d('pop', delay)}><div><i></i><span class="adt"><small>ZESTRA</small><b>${s.ad.h}</b><em>${s.ad.c}</em></span><span class="adc">${CAN}</span></div><figcaption>${size}</figcaption></figure>`;
+  const ad = (cls, delay, size) => `<figure class="ad ${cls}" ${d('pop', delay)}><div>${pic('zestra')}<span class="adt"><small>ZESTRA</small><b>${s.ad.h}</b><em>${s.ad.c}</em></span></div><figcaption>${size}</figcaption></figure>`;
 
   const panels = [
     // website – the same coffee roastery site on desktop and on a phone
     `<div class="p-web">
       <div class="win" ${d('fade', .1)}><div class="wbar"><i></i><i></i><i></i></div><div class="br">
         <div class="br-nav" ${d('fade', .4)}><b>Bruma</b>${s.bru.nav.map(n => `<span>${n}</span>`).join('')}</div>
-        <div class="br-hero"><div><small ${d('fade', .55)}>${s.bru.tag}</small><div class="br-h" ${d('fade', .65)}>${s.bru.h}</div><p ${d('fade', .85)}>${s.bru.p}</p><span class="br-btn" ${d('pop', 1.15)}>${s.bru.btn}</span></div><div class="br-img" ${d('fade', .8)}>${COFFEE}</div></div>
+        <div class="br-hero"><div><small ${d('fade', .55)}>${s.bru.tag}</small><div class="br-h" ${d('fade', .65)}>${s.bru.h}</div><p ${d('fade', .85)}>${s.bru.p}</p><span class="br-btn" ${d('pop', 1.15)}>${s.bru.btn}</span></div><div class="br-img" ${d('fade', .8)}>${pic('bruma')}</div></div>
       </div></div>
-      <div class="ph" ${d('rise', 1.5)}><div class="br-nav"><b>Bruma</b><u></u></div><div class="br-img" ${d('fade', 2.2)}>${COFFEE}</div><div class="br-h" ${d('fade', 2.4)}>${s.bru.h}</div><span class="br-btn" ${d('pop', 2.8)}>${s.bru.btn}</span></div>
+      <div class="ph" ${d('rise', 1.5)}><div class="br-nav"><b>Bruma</b><u></u></div><div class="br-img" ${d('fade', 2.2)}>${pic('bruma')}</div><div class="br-h" ${d('fade', 2.4)}>${s.bru.h}</div><span class="br-btn" ${d('pop', 2.8)}>${s.bru.btn}</span></div>
       <span class="lbl a" ${d('fade', 1.3)}>1440 px</span><span class="lbl b" ${d('fade', 3)}>390 px</span>
     </div>`,
     // webshop – a plant shop: add to cart
     `<div class="p-shop">
       ${verdeNav}<span class="vd-search">${GLASS}${s.ver.search}</span><span class="cart">${BAG}<b ${d('pop', 3)}>1</b></span></div>
       <div class="vd-title"><b>${s.ver.title}</b><span>${s.ver.all} →</span></div>
-      <div class="prods">${[['Monstera', '89'], ['Ficus lyrata', '129'], ['Aloe vera', '59']].map(([name, p], i) => `<div class="prod" ${d('fade', (.2 + i * .15).toFixed(2))}><div class="pimg">${PLANTS[i]}</div><b>${name}</b><small>${s.ver.notes[i]}</small><div class="prow"><strong>${p} lei</strong><span class="pbtn">${s.ver.cart}${i === 1 ? `<em ${d('fade', 2.8)}>✓</em>` : ''}</span></div></div>`).join('')}</div>
+      <div class="prods">${[['Monstera', '89'], ['Ficus lyrata', '129'], ['Aloe vera', '59']].map(([name, p], i) => `<div class="prod" ${d('fade', (.2 + i * .15).toFixed(2))}><div class="pimg">${pic('plant' + (i + 1))}</div><b>${name}</b><small>${s.ver.notes[i]}</small><div class="prow"><strong>${p} lei</strong><span class="pbtn">${s.ver.cart}${i === 1 ? `<em ${d('fade', 2.8)}>✓</em>` : ''}</span></div></div>`).join('')}</div>
       ${CUR('st-cur')}<div class="stoast" ${d('pop', 4)}>${s.ver.added}</div>
     </div>`,
     // SEO – the client's page climbs a search result list
@@ -98,8 +94,8 @@ export function studio(lang, t, d) {
     </div>`,
     // modernisation – a dated shop page is replaced by the renewed one
     `<div class="p-mod">
-      <div class="old"><div class="o-head">${s.old.title}</div><div class="o-hello">${s.old.hello}</div><div class="o-body"><div class="o-menu">${s.old.menu.map(m => `<span>${m}</span>`).join('')}</div><div class="o-main"><p>${s.old.text}</p><div class="o-imgs">${PLANTS.map(p => `<i>${p}</i>`).join('')}</div><p class="o-foot">${s.old.count}<br>${s.old.best}</p></div></div><span class="tag">${s.old.before}</span></div>
-      <div class="new" data-a="reveal" style="--d:1.4s">${verdeNav}<span class="cart">${BAG}</span></div><div class="n-hero"><div class="pimg">${PLANTS[0]}</div><div><div class="n-h">${s.ver.h}</div><p>${s.ver.p}</p><span class="pbtn">${s.ver.btn}</span></div></div><div class="n-row">${PLANTS.map((p, i) => `<div><i>${p}</i><b>${['Monstera', 'Ficus lyrata', 'Aloe vera'][i]}</b><small>${['89', '129', '59'][i]} lei</small></div>`).join('')}</div><span class="tag">${s.old.after}</span></div><i class="split"></i>
+      <div class="old"><div class="o-head">${s.old.title}</div><div class="o-hello">${s.old.hello}</div><div class="o-body"><div class="o-menu">${s.old.menu.map(m => `<span>${m}</span>`).join('')}</div><div class="o-main"><p>${s.old.text}</p><div class="o-imgs">${[1, 2, 3].map(n => `<i>${pic('plant' + n)}</i>`).join('')}</div><p class="o-foot">${s.old.count}<br>${s.old.best}</p></div></div><span class="tag">${s.old.before}</span></div>
+      <div class="new" data-a="reveal" style="--d:1.4s">${verdeNav}<span class="cart">${BAG}</span></div><div class="n-hero"><div class="pimg">${pic('verde')}</div><div><div class="n-h">${s.ver.h}</div><p>${s.ver.p}</p><span class="pbtn">${s.ver.btn}</span></div></div><div class="n-row">${[0, 1, 2].map(i => `<div><i>${pic('plant' + (i + 1))}</i><b>${['Monstera', 'Ficus lyrata', 'Aloe vera'][i]}</b><small>${['89', '129', '59'][i]} lei</small></div>`).join('')}</div><span class="tag">${s.old.after}</span></div><i class="split"></i>
     </div>`,
     // motion – preview + timeline with a moving playhead
     `<div class="p-motion">
