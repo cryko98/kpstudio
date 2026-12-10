@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legal } from './legal-content.mjs';
-import { heroMock, studio } from './studio.mjs';
+import { deco, heroMock, studio } from './studio.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -40,6 +40,7 @@ const T = {
     lead: 'Koncz Patrik vagyok. A KP Studio mögött egy ember áll: megtervezem, megépítem és élesítem, amire a vállalkozásodnak online szüksége van – magyarul és románul is.',
     cta2: 'Munkáim', fast: 'Szolgáltatástól függően <b>néhány nap vagy 1–2 hét alatt</b> megkapod, amire szükséged van.', mockCta: 'Ajánlatkérés', mockToast: 'Ajánlatkérés elküldve', badge: 'Web · Shop · Motion · Apps',
     marquee: ['Weboldalkészítés', 'Webshopkészítés', 'Motion design reklámvideók', 'Reklámképek', 'Egyedi céges szoftver'],
+    say: 'Egy ember, hét szolgáltatás, egy cél: hogy a vállalkozásod jól nézzen ki és jól működjön online.',
     sHead: ['Szolgáltatások', 'Hét dolog, amiben segíteni tudok', 'Külön-külön is kérheted, de együtt működnek a legjobban: ugyanaz a kéz tervezi a weboldalt, a hirdetést és a mögötte futó rendszert. Szolgáltatástól függően néhány nap vagy 1–2 hét alatt kész.'],
     services: [
       ['Web', 'Weboldalkészítés', 'Bemutatkozó és céges weboldalak, landing page-ek – gyorsak, telefonon is jól használhatók, keresőbarátok.', ['Céges oldal', 'Landing page', 'Többnyelvű', 'SEO alapok']],
@@ -88,6 +89,7 @@ const T = {
     lead: 'Sunt Koncz Patrik. În spatele KP Studio este un singur om: proiectez, construiesc și lansez ce are nevoie afacerea ta în online – în română și în maghiară.',
     cta2: 'Portofoliu', fast: 'În funcție de serviciu, primești ce ai nevoie <b>în câteva zile sau în 1–2 săptămâni</b>.', mockCta: 'Cere ofertă', mockToast: 'Cerere de ofertă trimisă', badge: 'Web · Shop · Motion · Apps',
     marquee: ['Creare site-uri web', 'Magazine online', 'Reclame video motion design', 'Imagini publicitare', 'Software la comandă'],
+    say: 'Un singur om, șapte servicii, un singur scop: ca afacerea ta să arate bine și să funcționeze bine în online.',
     sHead: ['Servicii', 'Șapte lucruri cu care te pot ajuta', 'Le poți cere și separat, dar funcționează cel mai bine împreună: aceeași mână proiectează site-ul, reclama și sistemul din spate. În funcție de serviciu, gata în câteva zile sau în 1–2 săptămâni.'],
     services: [
       ['Web', 'Creare site-uri web', 'Site-uri de prezentare, site-uri de firmă și landing page-uri – rapide, ușor de folosit pe telefon, prietenoase cu motoarele de căutare.', ['Site de firmă', 'Landing page', 'Multilingv', 'SEO de bază']],
@@ -172,14 +174,14 @@ function players(t) {
 
 function home(lang) {
   const t = T[lang], base = lang === 'ro' ? '../' : '', p = players(t);
-  const head = ([m, h, pp], cls = '') => `<div class="head reveal ${cls}"><span class="mono">${m}</span><h2>${h}</h2>${pp ? `<p>${pp}</p>` : ''}</div>`;
+  const head = ([m, h, pp], cls = '') => `<div class="head reveal ${cls}"><span class="mono">${m}</span><h2 data-split>${h}</h2>${pp ? `<p>${pp}</p>` : ''}</div>`;
   const mq = `<span>${t.marquee.map(m => `<span>${m}</span>`).join('')}</span>`;
   return `
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow mono">${t.eyebrow}</p>
-      <h1>${t.h1}</h1>
+      <h1 data-split>${t.h1}</h1>
       <p class="lead">${t.lead}</p>
       <div class="cta-row"><a class="btn primary" href="#quote">${t.cta}<i class="tri"></i></a><a class="btn ghost" href="#work">${t.cta2}</a></div>
       <p class="fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>${t.fast}</span></p>
@@ -188,12 +190,14 @@ function home(lang) {
   </div>
 </section>
 
-<section id="services"><div class="wrap">
+<section class="say s-ink"><div class="wrap"><p data-lit>${t.say}</p></div></section>
+
+<section id="services">${deco(base, 'd-services', [['window', 'a', 26, -90, 8], ['bag', 'b', 40, -150, 7]])}<div class="wrap">
   ${head(t.sHead)}
   ${studio(lang, t, d, base)}
 </div></section>
 
-<section id="motion" class="s-ink"><div class="wrap">
+<section id="motion" class="s-ink">${deco(base, 'd-motion', [['play', 'a', 30, -120, 8], ['sphere', 'b', 50, -200, 6]])}<div class="wrap">
   ${head(t.mHead)}
   <div class="motion-grid">
     <div class="m-wide reveal">${p.wide}<div class="pcap mono"><b>${t.caps[0]}</b><span>${t.fict}: Zestra</span></div></div>
@@ -203,7 +207,7 @@ function home(lang) {
   </div>
 </div></section>
 
-<section id="work" class="s-white"><div class="wrap">
+<section id="work" class="s-white">${deco(base, 'd-work', [['lens', 'a', 30, -120, 8]])}<div class="wrap">
   ${head(t.wHead)}
   <div class="work">${WORK.map(([name, dom, url, img], i) => `
     <a class="wk reveal" style="--rd:${i * .08}s" href="${url}" target="_blank" rel="noopener">
@@ -213,14 +217,15 @@ function home(lang) {
   </div>
 </div></section>
 
-<section id="apps"><div class="wrap apps">
+<section id="apps" class="s-ink"><div class="wrap apps">
   <div class="reveal">
-    <div class="head" style="margin-bottom:0"><span class="mono">${t.aHead[0]}</span><h2>${t.aHead[1]}</h2><p>${t.aHead[2]}</p></div>
+    <div class="head" style="margin-bottom:0"><span class="mono">${t.aHead[0]}</span><h2 data-split>${t.aHead[1]}</h2><p>${t.aHead[2]}</p></div>
     <ul>${t.aList.map(x => `<li>${x}</li>`).join('')}</ul>
     <p class="any">${t.aAny}</p>
     <a class="btn dark" href="#quote">${t.cta}</a>
   </div>
-  <figure class="reveal" style="margin:0;--rd:.1s">
+  <figure class="reveal" style="margin:0;--rd:.1s" data-parallax>
+    ${deco(base, 'd-apps', [['chart', 'a', -18, 70, 8], ['box', 'b', 40, -90, 7]]).replace(' data-parallax', '')}
     <div class="inv reveal">
       <div class="inv-top"><b>${t.inv.title}</b><span>${t.inv.add}</span></div>
       <div class="kpis">${t.inv.k.map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
@@ -242,9 +247,9 @@ function home(lang) {
   <div class="faq-list">${t.faq[2].map(([q, a]) => `<details class="reveal"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
 </div></section>
 
-<section id="quote" class="s-ink"><div class="wrap quote">
+<section id="quote" class="s-ink">${deco(base, 'd-quote', [['cursor', 'a', 36, -110, 7], ['cube', 'b', 20, -60, 9]])}<div class="wrap quote">
   <div class="info reveal">
-    <div class="head" style="margin-bottom:0"><span class="mono">${t.qHead[0]}</span><h2>${t.qHead[1]}</h2><p>${t.qHead[2]}</p></div>
+    <div class="head" style="margin-bottom:0"><span class="mono">${t.qHead[0]}</span><h2 data-split>${t.qHead[1]}</h2><p>${t.qHead[2]}</p></div>
     <ul class="contact"><li><span class="mono">E-mail</span><a href="mailto:${SITE.email}">${SITE.email}</a></li><li><span class="mono">${t.f.phone}</span><span style="font-size:19px">${SITE.phone}</span></li></ul>
   </div>
   <form class="reveal" data-quote data-endpoint="${SITE.formEndpoint}" data-to="${SITE.email}" data-subject="${t.f.subject}" data-ok="${esc(t.f.ok)}" data-mail="${esc(t.f.mail)}" data-err="${esc(t.f.err)}" data-l-name="${t.f.name}" data-l-phone="${t.f.phone}" data-l-company="${t.f.company}" data-l-service="${esc(t.f.service)}" data-l-budget="${esc(t.f.budget)}">

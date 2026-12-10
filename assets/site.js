@@ -60,6 +60,75 @@
     place();
   });
 
+  // word-by-word heading reveal
+  const splitIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); splitIO.unobserve(e.target); } }), { threshold: .3 });
+  if (!reduce) document.querySelectorAll('[data-split]').forEach(el => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span'), inner = document.createElement('span');
+          w.className = 'w'; inner.textContent = part; inner.style.setProperty('--i', i++);
+          w.append(inner); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el); el.classList.add('split'); splitIO.observe(el);
+  });
+
+  // text that lights up word by word while it scrolls through the screen
+  const lit = [...document.querySelectorAll('[data-lit]')].map(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach((w, k) => { const sp = document.createElement('span'); sp.textContent = w; el.append(sp, k < words.length - 1 ? ' ' : ''); });
+    return { el, spans: [...el.children] };
+  });
+
+  // one animation frame drives mouse parallax, scroll parallax, lit text and progress lines
+  const par = [...document.querySelectorAll('[data-parallax]')], steps = document.querySelector('.steps');
+  let mx = 0, my = 0, cx = 0, cy = 0, ticking = false;
+  const frame = () => {
+    ticking = false;
+    cx += (mx - cx) * .12; cy += (my - cy) * .12;
+    const vh = innerHeight;
+    par.forEach(p => {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < -300 || r.top > vh + 300) return;
+      p.style.setProperty('--mx', cx.toFixed(3)); p.style.setProperty('--my', cy.toFixed(3));
+      p.style.setProperty('--sy', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3));
+    });
+    lit.forEach(({ el, spans }) => {
+      const r = el.getBoundingClientRect();
+      const n = Math.round(Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .4))) * spans.length);
+      spans.forEach((sp, k) => sp.classList.toggle('lit', k < n));
+    });
+    if (steps) { const r = steps.getBoundingClientRect(); steps.style.setProperty('--p', Math.min(1, Math.max(0, (vh * .8 - r.top) / (vh * .5))).toFixed(3)); }
+    document.documentElement.style.setProperty('--page', (scrollY / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
+    if (Math.abs(mx - cx) > .002 || Math.abs(my - cy) > .002) request();
+  };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  if (reduce) lit.forEach(({ spans }) => spans.forEach(sp => sp.classList.add('lit')));
+  else {
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; request(); } });
+    request();
+  }
+
+  // reference cards tilt towards the pointer
+  if (!reduce && matchMedia('(hover: hover)').matches) document.querySelectorAll('.wk').forEach(card => {
+    const f = card.querySelector('.frame');
+    card.addEventListener('pointermove', e => {
+      const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      f.style.transform = `perspective(900px) rotateY(${(x * 9).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg) translateY(-6px)`;
+    });
+    card.addEventListener('pointerleave', () => { f.style.transform = ''; });
+  });
+
   // quote form: posts to data-endpoint when one is configured, otherwise opens the visitor's mail app
   const form = document.querySelector('form[data-quote]');
   if (form) {

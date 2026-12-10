@@ -28,6 +28,12 @@ const L = {
 // ── generated photographs (assets/gen, made by scripts/generate-images.mjs) ──
 let BASE = '';
 const pic = name => `<img src="${BASE}assets/gen/${name}.webp" alt="" loading="lazy" decoding="async">`;
+// floating glass objects (transparent cut-outs); d = mouse depth in px, sc = scroll travel in px
+const fo = (name, cls, d, sc, t) => `<span class="fo ${cls}" style="--d:${d};--s:${sc};--t:${t}s"><img src="${BASE}assets/gen/obj-${name}.webp" alt="" width="560" height="560" decoding="async"></span>`;
+export function deco(base, cls, items) {
+  BASE = base;
+  return `<div class="deco ${cls}" data-parallax aria-hidden="true">${items.map(i => fo(...i)).join('')}</div>`;
+}
 const CUR = cls => `<svg class="${cls}" viewBox="0 0 40 54"><polygon points="3,3 3,47 15,36 34,36" fill="#0C2226" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const ICO = [
   'M3 12 12 4l9 8M6 10v9h12v-9',
@@ -42,9 +48,9 @@ const LEAF = `<svg viewBox="0 0 24 24"><path d="M4 20C4 9 10 4 20 4c0 10-5 16-16
 export function heroMock(lang, t, d, base = '') {
   BASE = base;
   const s = L[lang].tec;
-  return `<div class="hv">
-      <div class="hero-art"><img src="${base}assets/gen/hero.webp" alt="" width="1500" height="1135" fetchpriority="high"></div>
-      <div class="player" data-player style="--dur:9s"><div class="stage" aria-hidden="true"><i class="clock"></i>
+  return `<div class="hv" data-parallax>
+      ${fo('play', 'f-play', -14, 90, 8)}${fo('code', 'f-code', -22, 60, 9)}
+      <div class="screen"><div class="player" data-player style="--dur:9s"><div class="stage" aria-hidden="true"><i class="clock"></i>
         <div data-a="out" style="position:absolute;inset:0;--d:8.5s">
           <div class="bw-bar"><i></i><i></i><i></i><b>${s.tab}</b></div>
           <div class="tc">
@@ -58,7 +64,8 @@ export function heroMock(lang, t, d, base = '') {
           ${CUR('bw-cur')}
           <div class="bw-toast" ${d('pop', 4.7)}>${t.mockToast}</div>
         </div>
-      </div></div>
+      </div></div></div>
+      ${fo('cube', 'f-cube', 34, -70, 7)}${fo('sphere', 'f-sphere', 46, -110, 6)}
     </div>`;
 }
 
